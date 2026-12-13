@@ -10,3 +10,6 @@ body.assembly-loading #stage::after{content:"Loading physical assembly…";posit
 
 /* Progressive startup: actual 3D Home renders while the shared vehicle initializes. */
 body.vehicle-loading:not(.assembly-loading) #stage::after{content:'Loading vehicle…';position:absolute;left:50%;bottom:12px;transform:translateX(-50%);padding:5px 10px;color:#d9e5ee;background:#08090cbf;font-size:12px;border-radius:6px;pointer-events:none;z-index:4}
+
+/* Contextual feedback only; no permanent HTML navigation over the cockpit. */
+#drive-feedback{position:fixed;z-index:24;left:50%;top:20%;transform:translateX(-50%);max-width:min(88vw,420px);padding:8px 12px;border-radius:8px;border:1px solid #9b8159;background:#10151be8;color:#fff4da;font-size:13px;text-align:center;pointer-events:none}#drive-feedback[hidden]{display:none}
