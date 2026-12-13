@@ -7,3 +7,6 @@ body.assembly-loading #stage::after{content:"Loading physical assembly…";posit
 /* #region On-demand gear detent picker — no permanent HUD overlay */
 .gear-dialog{background:#161d26;color:#edf2f5;border:1px solid #8794a0;border-radius:14px;padding:16px;max-width:min(320px,90vw);z-index:30}.gear-dialog::backdrop{background:#0007}.gear-dialog h2{font-size:16px;margin:0 0 12px}.gear-options{display:grid;grid-template-columns:repeat(4,minmax(44px,1fr));gap:6px;margin-bottom:12px}.gear-dialog button{min-height:44px}.gear-dialog button[aria-pressed=true]{border-color:#ffb236;color:#ffb236}.gear-dialog>button{width:100%}
 /* #endregion */
+
+/* Progressive startup: actual 3D Home renders while the shared vehicle initializes. */
+body.vehicle-loading:not(.assembly-loading) #stage::after{content:'Loading vehicle…';position:absolute;left:50%;bottom:12px;transform:translateX(-50%);padding:5px 10px;color:#d9e5ee;background:#08090cbf;font-size:12px;border-radius:6px;pointer-events:none;z-index:4}
