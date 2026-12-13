@@ -1,0 +1,182 @@
+{
+  "units": "meters, +Z front, +Y up",
+  "preview_only": true,
+  "fields": {
+    "Landscape": {
+      "P06_InfoRoute_Name": {
+        "preview": "Amalfi Coast Drive",
+        "node": "P06_InfoRoute_Name",
+        "center_m": [
+          -0.47054303532382435,
+          -0.13782440330720175,
+          0.0288740702688694
+        ],
+        "field_width_m": 0.15882035635234268,
+        "field_bounds_x_m": [
+          -0.5499532134999957,
+          -0.39113285714765306
+        ],
+        "policy": "replace with prebuilt/cached text mesh when route or vehicle selection changes"
+      },
+      "P06_InfoRoute_Distance": {
+        "value": "12.4",
+        "unit": "km",
+        "digit_nodes": [
+          "P06_InfoRoute_Distance_Digit_00",
+          "P06_InfoRoute_Distance_Digit_01",
+          "P06_InfoRoute_Distance_Digit_02",
+          "P06_InfoRoute_Distance_Digit_03"
+        ],
+        "unit_node": "P06_InfoRoute_Distance_Unit",
+        "center_m": [
+          -0.325564635126703,
+          -0.13782440330720175,
+          0.0288740702688694
+        ],
+        "field_width_m": 0.06039505775033321,
+        "glyph_height_m": 0.013213609471782422,
+        "policy": "replace cached mesh and recompute slot transforms on value change; no runtime tessellation"
+      },
+      "P06_InfoRoute_ETA": {
+        "value": "18",
+        "unit": "min",
+        "digit_nodes": [
+          "P06_InfoRoute_ETA_Digit_00",
+          "P06_InfoRoute_ETA_Digit_01"
+        ],
+        "unit_node": "P06_InfoRoute_ETA_Unit",
+        "center_m": [
+          -0.23532383139766988,
+          -0.13782440330720175,
+          0.0288740702688694
+        ],
+        "field_width_m": 0.0493451634161659,
+        "glyph_height_m": 0.013398744714787617,
+        "policy": "replace cached mesh and recompute slot transforms on value change; no runtime tessellation"
+      },
+      "P06_InfoVehicle_Name": {
+        "preview": "MINI Cooper S",
+        "node": "P06_InfoVehicle_Name",
+        "center_m": [
+          0.3336550532250286,
+          -0.1378173038139453,
+          0.02874483622312546
+        ],
+        "field_width_m": 0.19364274749781646,
+        "field_bounds_x_m": [
+          0.27189241894733884,
+          0.43047642697393684
+        ],
+        "policy": "replace with prebuilt/cached text mesh when route or vehicle selection changes"
+      },
+      "P06_InfoVehicle_Elevation": {
+        "value": "+328",
+        "unit": "m",
+        "digit_nodes": [
+          "P06_InfoVehicle_Elevation_Digit_00",
+          "P06_InfoVehicle_Elevation_Digit_01",
+          "P06_InfoVehicle_Elevation_Digit_02",
+          "P06_InfoVehicle_Elevation_Digit_03"
+        ],
+        "unit_node": "P06_InfoVehicle_Elevation_Unit",
+        "center_m": [
+          0.5177996409826731,
+          -0.1378173038139453,
+          0.02874483622312546
+        ],
+        "field_width_m": 0.07925720451055127,
+        "glyph_height_m": 0.01700898464100408,
+        "policy": "replace cached mesh and recompute slot transforms on value change; no runtime tessellation"
+      }
+    },
+    "Portrait": {
+      "P06_InfoRoute_Name": {
+        "preview": "Amalfi Coast Drive",
+        "node": "P06_InfoRoute_Name",
+        "center_m": [
+          -0.24397043420216286,
+          -0.6803545017619133,
+          0.03700000095963478
+        ],
+        "field_width_m": 0.1332215066951745,
+        "field_bounds_x_m": [
+          -0.30689958163908826,
+          -0.17735968085457565
+        ],
+        "policy": "replace with prebuilt/cached text mesh when route or vehicle selection changes"
+      },
+      "P06_InfoRoute_Distance": {
+        "value": "12.4",
+        "unit": "km",
+        "digit_nodes": [
+          "P06_InfoRoute_Distance_Digit_00",
+          "P06_InfoRoute_Distance_Digit_01",
+          "P06_InfoRoute_Distance_Digit_02",
+          "P06_InfoRoute_Distance_Digit_03"
+        ],
+        "unit_node": "P06_InfoRoute_Distance_Unit",
+        "center_m": [
+          -0.1278820245653344,
+          -0.6803545017619133,
+          0.03700000095963478
+        ],
+        "field_width_m": 0.048110852534505165,
+        "glyph_height_m": 0.010525994020462004,
+        "policy": "replace cached mesh and recompute slot transforms on value change; no runtime tessellation"
+      },
+      "P06_InfoRoute_ETA": {
+        "value": "18",
+        "unit": "min",
+        "digit_nodes": [
+          "P06_InfoRoute_ETA_Digit_00",
+          "P06_InfoRoute_ETA_Digit_01"
+        ],
+        "unit_node": "P06_InfoRoute_ETA_Unit",
+        "center_m": [
+          -0.05525617984472396,
+          -0.6803545017619133,
+          0.03700000095963478
+        ],
+        "field_width_m": 0.03876534004592503,
+        "glyph_height_m": 0.010525994020462006,
+        "policy": "replace cached mesh and recompute slot transforms on value change; no runtime tessellation"
+      },
+      "P06_InfoVehicle_Name": {
+        "preview": "MINI Cooper S",
+        "node": "P06_InfoVehicle_Name",
+        "center_m": [
+          0.13595509341103432,
+          -0.6803545017619133,
+          0.03700000095963478
+        ],
+        "field_width_m": 0.1643714286058785,
+        "field_bounds_x_m": [
+          0.09773334573964797,
+          0.21814080771397354
+        ],
+        "policy": "replace with prebuilt/cached text mesh when route or vehicle selection changes"
+      },
+      "P06_InfoVehicle_Elevation": {
+        "value": "+328",
+        "unit": "m",
+        "digit_nodes": [
+          "P06_InfoVehicle_Elevation_Digit_00",
+          "P06_InfoVehicle_Elevation_Digit_01",
+          "P06_InfoVehicle_Elevation_Digit_02",
+          "P06_InfoVehicle_Elevation_Digit_03"
+        ],
+        "unit_node": "P06_InfoVehicle_Elevation_Unit",
+        "center_m": [
+          0.2841711030449331,
+          -0.6803545017619133,
+          0.03700000095963478
+        ],
+        "field_width_m": 0.04904824587503117,
+        "glyph_height_m": 0.010525994020462006,
+        "policy": "replace cached mesh and recompute slot transforms on value change; no runtime tessellation"
+      }
+    }
+  },
+  "shared_numeric_library": "Shared_Dynamic_Glyph_Library.glb",
+  "runtime": "existing authoritative vehicle telemetry; update on changed field only; cache geometry/materials and use stable node transforms; route names require prebuilt or cached glyphs; no runtime geometry regeneration per frame"
+}

@@ -1,0 +1,292 @@
+{
+  "A": {
+    "node": "GlyphU_0041",
+    "baseline_offset": 0.0109359375,
+    "height": 0.021871875
+  },
+  "B": {
+    "node": "GlyphU_0042",
+    "baseline_offset": 0.0109359375,
+    "height": 0.021871875
+  },
+  "C": {
+    "node": "GlyphU_0043",
+    "baseline_offset": 0.010919531249999998,
+    "height": 0.0226921875
+  },
+  "E": {
+    "node": "GlyphU_0045",
+    "baseline_offset": 0.0109359375,
+    "height": 0.021871875
+  },
+  "F": {
+    "node": "GlyphU_0046",
+    "baseline_offset": 0.0109359375,
+    "height": 0.021871875
+  },
+  "G": {
+    "node": "GlyphU_0047",
+    "baseline_offset": 0.010919531249999998,
+    "height": 0.0226921875
+  },
+  "H": {
+    "node": "GlyphU_0048",
+    "baseline_offset": 0.0109359375,
+    "height": 0.021871875
+  },
+  "I": {
+    "node": "GlyphU_0049",
+    "baseline_offset": 0.0109359375,
+    "height": 0.021871875
+  },
+  "J": {
+    "node": "GlyphU_004A",
+    "baseline_offset": 0.007933593749999999,
+    "height": 0.0278765625
+  },
+  "K": {
+    "node": "GlyphU_004B",
+    "baseline_offset": 0.0109359375,
+    "height": 0.021871875
+  },
+  "L": {
+    "node": "GlyphU_004C",
+    "baseline_offset": 0.0109359375,
+    "height": 0.021871875
+  },
+  "M": {
+    "node": "GlyphU_004D",
+    "baseline_offset": 0.0109359375,
+    "height": 0.021871875
+  },
+  "O": {
+    "node": "GlyphU_004F",
+    "baseline_offset": 0.010919531249999998,
+    "height": 0.0226921875
+  },
+  "Q": {
+    "node": "GlyphU_0051",
+    "baseline_offset": 0.009199218749999998,
+    "height": 0.026132812499999998
+  },
+  "S": {
+    "node": "GlyphU_0053",
+    "baseline_offset": 0.010919531249999998,
+    "height": 0.0226921875
+  },
+  "T": {
+    "node": "GlyphU_0054",
+    "baseline_offset": 0.0109359375,
+    "height": 0.021871875
+  },
+  "U": {
+    "node": "GlyphU_0055",
+    "baseline_offset": 0.010722656249999999,
+    "height": 0.0222984375
+  },
+  "V": {
+    "node": "GlyphU_0056",
+    "baseline_offset": 0.0109359375,
+    "height": 0.021871875
+  },
+  "W": {
+    "node": "GlyphU_0057",
+    "baseline_offset": 0.0109359375,
+    "height": 0.021871875
+  },
+  "X": {
+    "node": "GlyphU_0058",
+    "baseline_offset": 0.0109359375,
+    "height": 0.021871875
+  },
+  "Y": {
+    "node": "GlyphU_0059",
+    "baseline_offset": 0.0109359375,
+    "height": 0.021871875
+  },
+  "Z": {
+    "node": "GlyphU_005A",
+    "baseline_offset": 0.0109359375,
+    "height": 0.021871875
+  },
+  "a": {
+    "node": "GlyphU_0061",
+    "baseline_offset": 0.008186718749999999,
+    "height": 0.0172265625
+  },
+  "b": {
+    "node": "GlyphU_0062",
+    "baseline_offset": 0.011184374999999998,
+    "height": 0.023221875
+  },
+  "c": {
+    "node": "GlyphU_0063",
+    "baseline_offset": 0.008186718749999999,
+    "height": 0.0172265625
+  },
+  "d": {
+    "node": "GlyphU_0064",
+    "baseline_offset": 0.011184374999999998,
+    "height": 0.023221875
+  },
+  "e": {
+    "node": "GlyphU_0065",
+    "baseline_offset": 0.008186718749999999,
+    "height": 0.0172265625
+  },
+  "f": {
+    "node": "GlyphU_0066",
+    "baseline_offset": 0.011397656249999999,
+    "height": 0.022795312499999998
+  },
+  "g": {
+    "node": "GlyphU_0067",
+    "baseline_offset": 0.00528046875,
+    "height": 0.0230390625
+  },
+  "h": {
+    "node": "GlyphU_0068",
+    "baseline_offset": 0.011397656249999999,
+    "height": 0.022795312499999998
+  },
+  "i": {
+    "node": "GlyphU_0069",
+    "baseline_offset": 0.011397656249999999,
+    "height": 0.022795312499999998
+  },
+  "j": {
+    "node": "GlyphU_006A",
+    "baseline_offset": 0.008278124999999999,
+    "height": 0.029034374999999998
+  },
+  "k": {
+    "node": "GlyphU_006B",
+    "baseline_offset": 0.011397656249999999,
+    "height": 0.022795312499999998
+  },
+  "l": {
+    "node": "GlyphU_006C",
+    "baseline_offset": 0.011397656249999999,
+    "height": 0.022795312499999998
+  },
+  "m": {
+    "node": "GlyphU_006D",
+    "baseline_offset": 0.0084,
+    "height": 0.0168
+  },
+  "n": {
+    "node": "GlyphU_006E",
+    "baseline_offset": 0.0084,
+    "height": 0.0168
+  },
+  "o": {
+    "node": "GlyphU_006F",
+    "baseline_offset": 0.008186718749999999,
+    "height": 0.0172265625
+  },
+  "p": {
+    "node": "GlyphU_0070",
+    "baseline_offset": 0.00528046875,
+    "height": 0.0230390625
+  },
+  "q": {
+    "node": "GlyphU_0071",
+    "baseline_offset": 0.00528046875,
+    "height": 0.0230390625
+  },
+  "r": {
+    "node": "GlyphU_0072",
+    "baseline_offset": 0.0084,
+    "height": 0.0168
+  },
+  "s": {
+    "node": "GlyphU_0073",
+    "baseline_offset": 0.008186718749999999,
+    "height": 0.0172265625
+  },
+  "t": {
+    "node": "GlyphU_0074",
+    "baseline_offset": 0.010532812499999999,
+    "height": 0.021065624999999998
+  },
+  "u": {
+    "node": "GlyphU_0075",
+    "baseline_offset": 0.007989843749999998,
+    "height": 0.0168328125
+  },
+  "v": {
+    "node": "GlyphU_0076",
+    "baseline_offset": 0.008203124999999999,
+    "height": 0.016406249999999997
+  },
+  "w": {
+    "node": "GlyphU_0077",
+    "baseline_offset": 0.008203124999999999,
+    "height": 0.016406249999999997
+  },
+  "x": {
+    "node": "GlyphU_0078",
+    "baseline_offset": 0.008203124999999999,
+    "height": 0.016406249999999997
+  },
+  "y": {
+    "node": "GlyphU_0079",
+    "baseline_offset": 0.005083593749999999,
+    "height": 0.022645312499999997
+  },
+  "z": {
+    "node": "GlyphU_007A",
+    "baseline_offset": 0.008203124999999999,
+    "height": 0.016406249999999997
+  },
+  ",": {
+    "node": "GlyphU_002C",
+    "baseline_offset": 0.00011718749999999989,
+    "height": 0.007209374999999999
+  },
+  "/": {
+    "node": "GlyphU_002F",
+    "baseline_offset": 0.00954375,
+    "height": 0.024656249999999998
+  },
+  ":": {
+    "node": "GlyphU_003A",
+    "baseline_offset": 0.007755468749999999,
+    "height": 0.015510937499999999
+  },
+  "(": {
+    "node": "GlyphU_0028",
+    "baseline_offset": 0.009403124999999998,
+    "height": 0.02671875
+  },
+  ")": {
+    "node": "GlyphU_0029",
+    "baseline_offset": 0.009403124999999998,
+    "height": 0.02671875
+  },
+  "&": {
+    "node": "GlyphU_0026",
+    "baseline_offset": 0.010919531249999998,
+    "height": 0.0226921875
+  },
+  "!": {
+    "node": "GlyphU_0021",
+    "baseline_offset": 0.0109359375,
+    "height": 0.021871875
+  },
+  "?": {
+    "node": "GlyphU_003F",
+    "baseline_offset": 0.011132812499999999,
+    "height": 0.022265624999999997
+  },
+  "_": {
+    "node": "GlyphU_005F",
+    "baseline_offset": -0.006028124999999999,
+    "height": 0.0020906249999999996
+  },
+  "\u2019": {
+    "node": "GlyphU_2019",
+    "baseline_offset": 0.018421874999999997,
+    "height": 0.0069
+  }
+}

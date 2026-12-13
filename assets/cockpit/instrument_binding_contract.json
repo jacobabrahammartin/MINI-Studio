@@ -1,0 +1,206 @@
+{
+  "stage": "P05 asset binding proposal; no runtime implementation",
+  "units": "meters",
+  "front": "+Z",
+  "up": "+Y",
+  "preview_values": {
+    "speed_kmh": 82,
+    "rpm": 3200,
+    "gear": "D4",
+    "drive_mode": "Sport",
+    "navigation_distance_km": 3.8
+  },
+  "needle_rotation": {
+    "formula_deg": "120 - 240 * clamp(value/max, 0, 1)",
+    "speed": {
+      "node": "Speedometer__NeedlePivot",
+      "max_kmh": 240
+    },
+    "tachometer": {
+      "node": "Tachometer__NeedlePivot",
+      "max_rpm": 8000
+    }
+  },
+  "speed_digit_nodes": [
+    "P05_Speedometer_Face__Speed_Digit_Tens",
+    "P05_Speedometer_Face__Speed_Digit_Ones"
+  ],
+  "speed_note": "preview uses two slots; runtime must provide third slot for 100-240 and center layout; replace shared geometries rather than tessellating",
+  "gear_digit_nodes": [
+    "P05_Gear_Glyphs__Gear_Direction_D",
+    "P05_Gear_Glyphs__Gear_Number_4"
+  ],
+  "auxiliary": {
+    "Fuel": {
+      "segments": [
+        "P05_FuelCoolant_DualArc__Fuel_Segment_00",
+        "P05_FuelCoolant_DualArc__Fuel_Segment_01",
+        "P05_FuelCoolant_DualArc__Fuel_Segment_02",
+        "P05_FuelCoolant_DualArc__Fuel_Segment_03",
+        "P05_FuelCoolant_DualArc__Fuel_Segment_04"
+      ],
+      "marker": "P05_FuelCoolant_DualArc__Fuel_Indicator",
+      "arc_center_xy_template_m": [
+        0,
+        0.008
+      ],
+      "arc_radius_m": 0.0465,
+      "angle_formula_deg": "150 - 120 * normalized_value"
+    },
+    "Coolant": {
+      "segments": [
+        "P05_FuelCoolant_DualArc__Coolant_Segment_00",
+        "P05_FuelCoolant_DualArc__Coolant_Segment_01",
+        "P05_FuelCoolant_DualArc__Coolant_Segment_02",
+        "P05_FuelCoolant_DualArc__Coolant_Segment_03",
+        "P05_FuelCoolant_DualArc__Coolant_Segment_04"
+      ],
+      "marker": "P05_FuelCoolant_DualArc__Coolant_Indicator",
+      "arc_center_xy_template_m": [
+        0,
+        -0.052
+      ],
+      "arc_radius_m": 0.0465,
+      "angle_formula_deg": "150 - 120 * normalized_value"
+    }
+  },
+  "mode": {
+    "button": "P05_DriveMode_Pod__Mode_Button_Cap",
+    "ring": "P05_DriveMode_Pod__Mode_Button_Emitter",
+    "label": "P05_DriveMode_Pod__Mode_Sport_Text",
+    "note": "other drive modes not yet authored"
+  },
+  "navigation": {
+    "map_surface": "Navigation__Navigation_DisplaySurface",
+    "marker": "P05_Navigation_Overlay__Nav_VehicleMarker",
+    "distance_preview": "P05_Navigation_Overlay__Nav_Distance_Preview",
+    "note": "donor map texture and 3.8 km are static review values; live map must replace texture and avoid duplicated baked markers"
+  },
+  "glyph_library": {
+    "0": {
+      "node": "Glyph_0",
+      "center_xy_m": [
+        0.0,
+        0.0
+      ]
+    },
+    "1": {
+      "node": "Glyph_1",
+      "center_xy_m": [
+        0.04,
+        0.0
+      ]
+    },
+    "2": {
+      "node": "Glyph_2",
+      "center_xy_m": [
+        0.08,
+        0.0
+      ]
+    },
+    "3": {
+      "node": "Glyph_3",
+      "center_xy_m": [
+        0.12,
+        0.0
+      ]
+    },
+    "4": {
+      "node": "Glyph_4",
+      "center_xy_m": [
+        0.16,
+        0.0
+      ]
+    },
+    "5": {
+      "node": "Glyph_5",
+      "center_xy_m": [
+        0.2,
+        0.0
+      ]
+    },
+    "6": {
+      "node": "Glyph_6",
+      "center_xy_m": [
+        0.24,
+        0.0
+      ]
+    },
+    "7": {
+      "node": "Glyph_7",
+      "center_xy_m": [
+        0.28,
+        0.0
+      ]
+    },
+    "8": {
+      "node": "Glyph_8",
+      "center_xy_m": [
+        0.0,
+        -0.05
+      ]
+    },
+    "9": {
+      "node": "Glyph_9",
+      "center_xy_m": [
+        0.04,
+        -0.05
+      ]
+    },
+    "D": {
+      "node": "Glyph_D",
+      "center_xy_m": [
+        0.08,
+        -0.05
+      ]
+    },
+    "N": {
+      "node": "Glyph_N",
+      "center_xy_m": [
+        0.12,
+        -0.05
+      ]
+    },
+    "R": {
+      "node": "Glyph_R",
+      "center_xy_m": [
+        0.16,
+        -0.05
+      ]
+    },
+    "P": {
+      "node": "Glyph_P",
+      "center_xy_m": [
+        0.2,
+        -0.05
+      ]
+    },
+    "+": {
+      "node": "Glyph_Plus",
+      "center_xy_m": [
+        0.24,
+        -0.05
+      ]
+    },
+    "-": {
+      "node": "Glyph_Minus",
+      "center_xy_m": [
+        0.28,
+        -0.05
+      ]
+    },
+    ".": {
+      "node": "Glyph_Decimal",
+      "center_xy_m": [
+        0.0,
+        -0.1
+      ]
+    }
+  },
+  "retired_bindings": [
+    "Speedometer__LCD_DisplaySurface (mesh removed, node retained)",
+    "Fuel_Provisional and Coolant_Provisional mesh nodes (retained as legacy anchors only)",
+    "GearDisplay__DisplaySurface remains blank substrate; use new glyph nodes"
+  ],
+  "runtime_status": "not integrated or device-tested"
+}

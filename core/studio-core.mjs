@@ -72,8 +72,19 @@ class StudioApplication {
         const r = this.world.laneRadius;
         return Array.from({ length: 129 }, (_, i) => ({ x: r * Math.sin(i * Math.PI / 64), z: r * Math.cos(i * Math.PI / 64) }));
     } return []; }
+    readAssetPreview(id) { return (0, world_authoring_1.builtinPreview)(id); }
+    stageAssetPreview(id, point, rotation, scale) { if (this.authority !== 'Laboratory' || !point.every(Number.isFinite) || point.length !== 3 || !Number.isFinite(rotation) || !Number.isFinite(scale) || scale < .1 || scale > 5)
+        return null; return (0, world_authoring_1.stageBuiltin)(this.world, this.runtime, id, point, rotation, scale); }
     readAssetCatalog() { return (0, contracts_1.clone)((0, world_authoring_1.builtinSummaries)()); }
     readGeometry() { (0, contracts_1.check)(this.phase === 'ready' && this.boundary === 'idle', 'Geometry unavailable'); (0, contracts_1.check)(!this.dirty.has('geometry'), 'Advance host before reading changed geometry'); return this.geometryPublication.read(this.world, this.published.revisions.geometry); }
+    //#region Detached donor editing projection
+    spatialCache = null;
+    readSpatialState() { const d = this.world?.document; if (this.authority !== 'Laboratory' || !d)
+        return null; const old = this.spatialCache; if (old?.doc === d && old.value.revision === d.revision && old.value.selectionRevision === d.selectionRevision)
+        return old.value; const value = (0, contracts_1.immutable)((0, contracts_1.clone)({ revision: d.revision, selectionRevision: d.selectionRevision, selected: d.selected, entries: d.snapshot(), canUndo: d.canUndo, canRedo: d.canRedo, network: typeof this.world.editableTerrain === 'function' })); this.spatialCache = { doc: d, value }; return value; }
+    readTerrainRay(origin, direction) { if (this.authority !== 'Laboratory' || typeof this.world?.editableTerrain !== 'function' || origin.length !== 3 || direction.length !== 3 || !origin.every(Number.isFinite) || !direction.every(Number.isFinite))
+        return null; return this.world.editableTerrain().ray(origin, direction); }
+    //#endregion
     readEntities() { (0, contracts_1.check)(this.boundary === 'idle', 'Application busy'); return (0, contracts_1.clone)(this.world?.document?.snapshot() ?? []); }
     get vehicle() { return this.runtime.vehicle; }
     get motion() { return this.mechanics.motion; }
@@ -280,6 +291,14 @@ class StudioApplication {
                 const id = (0, contracts_1.text)(c.id), value = (0, contracts_1.one)(c.value, ['Protected', 'Editable']);
                 (0, contracts_1.check)(this.world.document.setRegionProtection(id, value), 'Unknown region');
                 return accepted('world');
+            }
+            case 'world.selection.pick': {
+                (0, contracts_1.check)(this.authority === 'Laboratory' && this.world?.document, 'Editable world required');
+                const vector = (v) => { (0, contracts_1.check)(Array.isArray(v) && v.length === 3, 'Expected XYZ'); return v.map(x => (0, contracts_1.number)(x, -1000000, 1000000)); };
+                const origin = vector(c.origin), direction = vector(c.direction);
+                (0, contracts_1.check)(Math.hypot(...direction) > 1e-9, 'Invalid ray');
+                this.world.document.pick(origin, direction);
+                return accepted('controls');
             }
             case 'world.entity.transform':
             case 'world.entity.remove':
@@ -652,7 +671,8 @@ exports.RevisionRegistry = RevisionRegistry;
 "dist/core/world-authoring.js":[{"./contracts":"dist/core/contracts.js","./donor":"dist/core/donor.js"},function(require,module,exports){
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.builtinSummaries = void 0;
+exports.builtinSummaries = exports.builtinPreview = void 0;
+exports.stageBuiltin = stageBuiltin;
 exports.authorWorld = authorWorld;
 const contracts_1 = require("./contracts");
 const donor_1 = require("./donor");
@@ -664,6 +684,8 @@ const assets = (0, donor_1.loadDomain)('world/SpatialAssetRegistry');
 const infra = (0, donor_1.loadDomain)('world/InfrastructureDocument');
 const roadModule = (0, donor_1.loadDomain)('world/RoadDocument');
 const builtinCatalog = new Map(assets.builtins().map((a) => [a.id, a]));
+const builtinPreview = (id) => { const a = builtinCatalog.get(id); return a ? { ...a, bounds: { min: [...a.bounds.min], max: [...a.bounds.max] }, batches: a.batches.map((b) => ({ ...b, vertices: b.vertices.slice(), color: [...b.color] })) } : null; };
+exports.builtinPreview = builtinPreview;
 const builtinSummaries = () => Array.from(builtinCatalog.values(), a => ({ id: a.id, name: a.name, category: a.category }));
 exports.builtinSummaries = builtinSummaries;
 const position = (v, min = -512, max = 512) => { (0, contracts_1.check)(Array.isArray(v) && v.length === 3, 'Expected XYZ vector'); return v.map(x => (0, contracts_1.number)(x, min, max)); };
@@ -678,6 +700,10 @@ function guardAsset(w, rt, b) { if (!allowedBounds(w, b) || w.spec.theme === 'Vi
     return false; const support = placement.supportFootprint(w, b); if (!support || Math.abs(b.min[1] - support.hi) > .055)
     return false; const index = new infra.SceneryClearanceIndex(w.editableRoads().staticBase.concat(w.infrastructureEdit?.batches() ?? [])); if (index.blocked(b))
     return false; return !occupied(new Grid([{ x: (b.min[0] + b.max[0]) / 2, z: (b.min[2] + b.max[2]) / 2, hx: (b.max[0] - b.min[0]) / 2, hz: (b.max[2] - b.min[2]) / 2 }]), rt); }
+function stageBuiltin(w, rt, id, point, rotation, scale) { const source = builtinCatalog.get(id); if (!source || !w?.document || typeof w.editableRoads !== 'function')
+    return null; const candidate = placement.planPlacement(w, source, point, rotation, scale); if (!candidate)
+    return null; const b = w.document.previewAsset(candidate.asset, candidate.transform); if (!guardAsset(w, rt, b))
+    return null; return { asset: { ...(0, exports.builtinPreview)(id), id: candidate.asset.id }, transform: candidate.transform }; }
 function authorWorld(w, rt, c) {
     (0, contracts_1.check)(w?.document, 'Finite editable world required');
     const d = w.document, kind = String(c.kind);

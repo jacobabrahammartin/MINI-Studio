@@ -1,0 +1,56 @@
+{
+  "Landscape": [
+    {
+      "emitter_node": "Dashboard_P02__Ambient_Left",
+      "diffuser_node": "Dashboard_P02__Ambient_Left__P07_OpticalDiffuser",
+      "policy": "Preserve existing emitter control; bind optical shell separately, keep transforms synchronized for retract/explode; no per-frame geometry generation."
+    },
+    {
+      "emitter_node": "Dashboard_P02__Ambient_Right",
+      "diffuser_node": "Dashboard_P02__Ambient_Right__P07_OpticalDiffuser",
+      "policy": "Preserve existing emitter control; bind optical shell separately, keep transforms synchronized for retract/explode; no per-frame geometry generation."
+    },
+    {
+      "emitter_node": "P04_HeaderStructure__Header_BlueLightGuide",
+      "diffuser_node": "P04_HeaderStructure__Header_BlueLightGuide__P07_OpticalDiffuser",
+      "policy": "Preserve existing emitter control; bind optical shell separately, keep transforms synchronized for retract/explode; no per-frame geometry generation."
+    },
+    {
+      "emitter_node": "P06_InfoRoute_BlueLightGuide",
+      "diffuser_node": "P06_InfoRoute_BlueLightGuide__P07_OpticalDiffuser",
+      "policy": "Preserve existing emitter control; bind optical shell separately, keep transforms synchronized for retract/explode; no per-frame geometry generation."
+    },
+    {
+      "emitter_node": "P06_InfoVehicle_BlueLightGuide",
+      "diffuser_node": "P06_InfoVehicle_BlueLightGuide__P07_OpticalDiffuser",
+      "policy": "Preserve existing emitter control; bind optical shell separately, keep transforms synchronized for retract/explode; no per-frame geometry generation."
+    }
+  ],
+  "Portrait": [
+    {
+      "emitter_node": "Dashboard_P04_Portrait__Portrait_Ambient_Left",
+      "diffuser_node": "Dashboard_P04_Portrait__Portrait_Ambient_Left__P07_OpticalDiffuser",
+      "policy": "Preserve existing emitter control; bind optical shell separately, keep transforms synchronized for retract/explode; no per-frame geometry generation."
+    },
+    {
+      "emitter_node": "Dashboard_P04_Portrait__Portrait_Ambient_Right",
+      "diffuser_node": "Dashboard_P04_Portrait__Portrait_Ambient_Right__P07_OpticalDiffuser",
+      "policy": "Preserve existing emitter control; bind optical shell separately, keep transforms synchronized for retract/explode; no per-frame geometry generation."
+    },
+    {
+      "emitter_node": "P04_HeaderStructure__Header_BlueLightGuide",
+      "diffuser_node": "P04_HeaderStructure__Header_BlueLightGuide__P07_OpticalDiffuser",
+      "policy": "Preserve existing emitter control; bind optical shell separately, keep transforms synchronized for retract/explode; no per-frame geometry generation."
+    },
+    {
+      "emitter_node": "P06_InfoRoute_BlueLightGuide",
+      "diffuser_node": "P06_InfoRoute_BlueLightGuide__P07_OpticalDiffuser",
+      "policy": "Preserve existing emitter control; bind optical shell separately, keep transforms synchronized for retract/explode; no per-frame geometry generation."
+    },
+    {
+      "emitter_node": "P06_InfoVehicle_BlueLightGuide",
+      "diffuser_node": "P06_InfoVehicle_BlueLightGuide__P07_OpticalDiffuser",
+      "policy": "Preserve existing emitter control; bind optical shell separately, keep transforms synchronized for retract/explode; no per-frame geometry generation."
+    }
+  ]
+}
