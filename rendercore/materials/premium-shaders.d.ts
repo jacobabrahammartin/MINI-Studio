@@ -1,0 +1,2 @@
+export declare const PREMIUM_VERTEX = "#version 300 es\nprecision highp float;\nlayout(location=0) in vec3 aPosition;\nlayout(location=1) in vec3 aNormal;\nlayout(location=2) in vec2 aUv;\nlayout(location=3) in mat4 aModel;\nuniform mat4 uVP;\nout vec3 vP;out vec3 vN;out vec2 vUV;\nvoid main(){vec4 p=aModel*vec4(aPosition,1.);vP=p.xyz;vN=transpose(inverse(mat3(aModel)))*aNormal;vUV=aUv;gl_Position=uVP*p;}";
+export declare const PREMIUM_FRAGMENT: string;

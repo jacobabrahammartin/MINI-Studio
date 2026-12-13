@@ -1,0 +1,4 @@
+import { DeviceSession } from '../gpu/device.js';
+export declare const STENCIL_WGSL = "\nstruct Out { @builtin(position) p:vec4<f32> };\nfn position(i:u32,z:f32)->Out { let p=vec2<f32>(f32((i<<1u)&2u),f32(i&2u));return Out(vec4<f32>(p.x*2.0-1.0,1.0-p.y*2.0,z,1.0)); }\n@vertex fn nearVS(@builtin(vertex_index) i:u32)->Out{return position(i,0.3);}\n@vertex fn farVS(@builtin(vertex_index) i:u32)->Out{return position(i,0.7);}\n@fragment fn mask(input:Out)->@location(0) vec4<f32>{if(input.p.x>=2.0){discard;}return vec4<f32>(0.0);}\n@fragment fn green()->@location(0) vec4<f32>{return vec4<f32>(0.0,1.0,0.0,1.0);}\n@fragment fn red()->@location(0) vec4<f32>{return vec4<f32>(1.0,0.0,0.0,1.0);}";
+export declare function expectedStencil(): Uint8Array;
+export declare function verifyStencilIndirect(session: DeviceSession): Promise<import("./readback.js").PixelDelta>;

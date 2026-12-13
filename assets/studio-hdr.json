@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "encoding": "rgba16f-le",
+  "projection": "lat-long +Y up",
+  "samples": 128,
+  "maxLod": 7,
+  "bytes": 124248,
+  "sha256": "0a3a6e9ecb845cc3e8c38dddcc1750f92ccbdd8ab323957468342e09cde4409c",
+  "entries": [
+    {
+      "name": "specular",
+      "level": 0,
+      "width": 128,
+      "height": 64,
+      "channels": 4,
+      "offset": 0,
+      "length": 65536
+    },
+    {
+      "name": "specular",
+      "level": 1,
+      "width": 64,
+      "height": 32,
+      "channels": 4,
+      "offset": 65536,
+      "length": 16384
+    },
+    {
+      "name": "specular",
+      "level": 2,
+      "width": 32,
+      "height": 16,
+      "channels": 4,
+      "offset": 81920,
+      "length": 4096
+    },
+    {
+      "name": "specular",
+      "level": 3,
+      "width": 16,
+      "height": 8,
+      "channels": 4,
+      "offset": 86016,
+      "length": 1024
+    },
+    {
+      "name": "specular",
+      "level": 4,
+      "width": 8,
+      "height": 4,
+      "channels": 4,
+      "offset": 87040,
+      "length": 256
+    },
+    {
+      "name": "specular",
+      "level": 5,
+      "width": 4,
+      "height": 2,
+      "channels": 4,
+      "offset": 87296,
+      "length": 64
+    },
+    {
+      "name": "specular",
+      "level": 6,
+      "width": 2,
+      "height": 1,
+      "channels": 4,
+      "offset": 87360,
+      "length": 16
+    },
+    {
+      "name": "specular",
+      "level": 7,
+      "width": 1,
+      "height": 1,
+      "channels": 4,
+      "offset": 87376,
+      "length": 8
+    },
+    {
+      "name": "diffuse",
+      "level": 0,
+      "width": 32,
+      "height": 16,
+      "channels": 4,
+      "offset": 87384,
+      "length": 4096
+    },
+    {
+      "name": "brdf",
+      "level": 0,
+      "width": 64,
+      "height": 64,
+      "channels": 4,
+      "offset": 91480,
+      "length": 32768
+    }
+  ]
+}

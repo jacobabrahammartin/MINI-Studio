@@ -1,0 +1,5697 @@
+{
+  "version": "P09",
+  "scheduler": "single host clock; serialized transitions",
+  "states": [
+    "Compact",
+    "PrimaryOpen",
+    "SecondaryOpen",
+    "LayeredOpen",
+    "MapFocus",
+    "Cinema"
+  ],
+  "transitions": [
+    {
+      "from": "Compact",
+      "to": "PrimaryOpen",
+      "clips": [
+        "PrimaryDrawer_Deploy"
+      ]
+    },
+    {
+      "from": "PrimaryOpen",
+      "to": "LayeredOpen",
+      "clips": [
+        "SecondaryDrawer_Deploy"
+      ]
+    },
+    {
+      "from": "LayeredOpen",
+      "to": "PrimaryOpen",
+      "clips": [
+        "SecondaryDrawer_Retract"
+      ]
+    },
+    {
+      "from": "PrimaryOpen",
+      "to": "Compact",
+      "clips": [
+        "PrimaryDrawer_Retract"
+      ]
+    },
+    {
+      "from": "Compact",
+      "to": "MapFocus",
+      "clips": [
+        "MiniMap_Focus"
+      ]
+    },
+    {
+      "from": "MapFocus",
+      "to": "Compact",
+      "clips": [
+        "MiniMap_Compact"
+      ]
+    },
+    {
+      "from": "Compact",
+      "to": "Cinema",
+      "clips": [
+        "ToolRail_Retract",
+        "CategoryDock_Retract",
+        "HeaderDock_Retract"
+      ],
+      "host_optional_hide": "MiniMapDock"
+    },
+    {
+      "from": "Cinema",
+      "to": "Compact",
+      "clips": [
+        "HeaderDock_Deploy",
+        "CategoryDock_Deploy",
+        "ToolRail_Deploy"
+      ],
+      "host_restore": "MiniMapDock"
+    }
+  ],
+  "clip_policy": "play one clip to completion, queue commands; do not overlap drawer motion with other clips",
+  "map_display": "Navigation__Navigation_DisplaySurface",
+  "orientations": {
+    "Portrait": {
+      "PrimaryDrawer": {
+        "group": "PrimaryDrawer",
+        "stowed": [
+          0.0,
+          -0.9650000000000001,
+          -0.1
+        ],
+        "deployed": [
+          0.0,
+          -0.49000000000000005,
+          0.025
+        ],
+        "travel": 0.47500000000000003,
+        "stage_count": 4,
+        "stage_length": 0.19033333333333335,
+        "overlap": 0.032,
+        "minimum_radial_clearance": 0.0008499999999999998,
+        "drawer_local_bounds": [
+          [
+            -0.41499999165534973,
+            -0.12999427318572998,
+            -0.008999999612569809
+          ],
+          [
+            0.41499999165534973,
+            0.12999427318572998,
+            0.04856465211769802
+          ]
+        ],
+        "guide_root": "PrimaryDrawer_GuideAssembly",
+        "deploy_ms": 300,
+        "retract_ms": 246
+      },
+      "SecondaryDrawer": {
+        "group": "SecondaryDrawer",
+        "stowed": [
+          0.0,
+          -0.9275000000000001,
+          -0.19
+        ],
+        "deployed": [
+          0.0,
+          -0.2535,
+          0.037
+        ],
+        "travel": 0.6740000000000002,
+        "stage_count": 5,
+        "stage_length": 0.20050000000000004,
+        "overlap": 0.032,
+        "minimum_radial_clearance": 0.0008499999999999998,
+        "drawer_local_bounds": [
+          [
+            -0.4050000011920929,
+            -0.09249576181173325,
+            -0.008999999612569809
+          ],
+          [
+            0.4050000011920929,
+            0.09249576181173325,
+            0.0484774409153042
+          ]
+        ],
+        "guide_root": "SecondaryDrawer_GuideAssembly",
+        "deploy_ms": 250,
+        "retract_ms": 205
+      }
+    },
+    "Landscape": {
+      "PrimaryDrawer": {
+        "group": "PrimaryDrawer",
+        "stowed": [
+          0.44,
+          -0.6075,
+          -0.1
+        ],
+        "deployed": [
+          0.44,
+          -0.14750000000000002,
+          0.025
+        ],
+        "travel": 0.46,
+        "stage_count": 4,
+        "stage_length": 0.18533333333333335,
+        "overlap": 0.032,
+        "minimum_radial_clearance": 0.0008499999999999998,
+        "drawer_local_bounds": [
+          [
+            -0.3199999928474426,
+            -0.12249156087636948,
+            -0.008999999612569809
+          ],
+          [
+            0.3199999928474426,
+            0.12249156087636948,
+            0.04856465211769802
+          ]
+        ],
+        "guide_root": "PrimaryDrawer_GuideAssembly",
+        "deploy_ms": 300,
+        "retract_ms": 246
+      },
+      "SecondaryDrawer": {
+        "group": "SecondaryDrawer",
+        "stowed": [
+          -0.3,
+          -0.5950000000000001,
+          -0.19
+        ],
+        "deployed": [
+          -0.3,
+          -0.14750000000000002,
+          0.037
+        ],
+        "travel": 0.44750000000000006,
+        "stage_count": 4,
+        "stage_length": 0.1811666666666667,
+        "overlap": 0.032,
+        "minimum_radial_clearance": 0.0008499999999999998,
+        "drawer_local_bounds": [
+          [
+            -0.3050000071525574,
+            -0.10999364405870438,
+            -0.008999999612569809
+          ],
+          [
+            0.3050000071525574,
+            0.10999364405870438,
+            0.0484774409153042
+          ]
+        ],
+        "guide_root": "SecondaryDrawer_GuideAssembly",
+        "deploy_ms": 250,
+        "retract_ms": 205
+      }
+    }
+  },
+  "host_implemented": "adapter supplied; application integration unverified",
+  "faceplate_policy": "mount exactly one category faceplate per drawer at local origin; remove default faceplate before mounting a replacement; use same host clock and existing typed command adapter; do not replace drawer root",
+  "category_modules": {
+    "Portrait": {
+      "World": {
+        "PrimaryDrawer": {
+          "file": "World_Portrait_World_PrimaryDrawer_Faceplate_P05.glb",
+          "controls": [
+            {
+              "id": "environment.theme",
+              "kind": "selector",
+              "label": "Environment",
+              "sample_value": "VICE COAST",
+              "domain": {
+                "type": "enum",
+                "source": "host"
+              },
+              "root": "P04_Control_environment_theme",
+              "value_root": "environment_theme_Value",
+              "actions": {
+                "decrement": "environment_theme_Prev",
+                "increment": "environment_theme_Next"
+              },
+              "pivot": null,
+              "travel": null,
+              "value_layout": {
+                "width": 0.20299999999999999,
+                "height": 0.018269999999999998
+              }
+            },
+            {
+              "id": "road.topology",
+              "kind": "selector",
+              "label": "Road topology",
+              "sample_value": "BLUE RIDGE",
+              "domain": {
+                "type": "enum",
+                "source": "host"
+              },
+              "root": "P04_Control_road_topology",
+              "value_root": "road_topology_Value",
+              "actions": {
+                "decrement": "road_topology_Prev",
+                "increment": "road_topology_Next"
+              },
+              "pivot": null,
+              "travel": null,
+              "value_layout": {
+                "width": 0.20299999999999999,
+                "height": 0.018269999999999998
+              }
+            },
+            {
+              "id": "terrain.profile",
+              "kind": "selector",
+              "label": "Terrain profile",
+              "sample_value": "CLASSIC",
+              "domain": {
+                "type": "enum",
+                "source": "host"
+              },
+              "root": "P04_Control_terrain_profile",
+              "value_root": "terrain_profile_Value",
+              "actions": {
+                "decrement": "terrain_profile_Prev",
+                "increment": "terrain_profile_Next"
+              },
+              "pivot": null,
+              "travel": null,
+              "value_layout": {
+                "width": 0.20299999999999999,
+                "height": 0.018269999999999998
+              }
+            },
+            {
+              "id": "world.seed",
+              "kind": "rotary",
+              "label": "Scene seed",
+              "sample_value": "2606",
+              "domain": {
+                "min": 0,
+                "max": 4294967295,
+                "step": 1
+              },
+              "root": "P04_Control_world_seed",
+              "value_root": "world_seed_Value",
+              "actions": {
+                "adjust": "world_seed_RotaryPivot"
+              },
+              "pivot": "world_seed_RotaryPivot",
+              "travel": {
+                "axis": "Z",
+                "degrees": [
+                  -135,
+                  135
+                ]
+              },
+              "value_layout": {
+                "width": 0.20299999999999999,
+                "height": 0.018269999999999998
+              }
+            }
+          ],
+          "bounds": [
+            [
+              -0.3824999970197678,
+              -0.10200000050663947,
+              0.028999999905005097
+            ],
+            [
+              0.3824999970197678,
+              0.0965,
+              0.04856465211769802
+            ]
+          ]
+        },
+        "SecondaryDrawer": {
+          "file": "World_Portrait_World_SecondaryDrawer_Faceplate_P05.glb",
+          "controls": [
+            {
+              "id": "traffic.count",
+              "kind": "stepper",
+              "label": "Traffic agents",
+              "sample_value": "6",
+              "domain": {
+                "min": 0,
+                "max": 12,
+                "step": 1
+              },
+              "root": "P04_Control_traffic_count",
+              "value_root": "traffic_count_Value",
+              "actions": {
+                "decrement": "traffic_count_Prev",
+                "increment": "traffic_count_Next"
+              },
+              "pivot": null,
+              "travel": null,
+              "value_layout": {
+                "width": 0.19836,
+                "height": 0.01914
+              }
+            },
+            {
+              "id": "terrain.grade",
+              "kind": "slider",
+              "label": "District grade",
+              "sample_value": "0.0",
+              "domain": {
+                "min": 0,
+                "max": 5,
+                "step": 0.1,
+                "unit": "percent"
+              },
+              "root": "P04_Control_terrain_grade",
+              "value_root": "terrain_grade_Value",
+              "actions": {
+                "adjust": "terrain_grade_SliderPivot"
+              },
+              "pivot": "terrain_grade_SliderPivot",
+              "travel": {
+                "axis": "X",
+                "min": 0.07954920000000001,
+                "max": 0.1393308
+              },
+              "value_layout": {
+                "width": 0.19836,
+                "height": 0.01914
+              }
+            }
+          ],
+          "bounds": [
+            [
+              -0.3735000038146973,
+              -0.04499999982118606,
+              0.028999999905005097
+            ],
+            [
+              0.3735000038146973,
+              0.07103271351196028,
+              0.0484774409153042
+            ]
+          ]
+        }
+      },
+      "Route": {
+        "PrimaryDrawer": {
+          "file": "World_Portrait_Route_PrimaryDrawer_Faceplate_P05.glb",
+          "controls": [
+            {
+              "id": "road.topology",
+              "kind": "selector",
+              "label": "Road topology",
+              "sample_value": "BLUE RIDGE",
+              "domain": {
+                "type": "enum",
+                "source": "host"
+              },
+              "root": "P04_Control_road_topology",
+              "value_root": "road_topology_Value",
+              "actions": {
+                "decrement": "road_topology_Prev",
+                "increment": "road_topology_Next"
+              },
+              "pivot": null,
+              "travel": null,
+              "value_layout": {
+                "width": 0.20299999999999999,
+                "height": 0.018269999999999998
+              }
+            },
+            {
+              "id": "route.mode",
+              "kind": "selector",
+              "label": "Route mode",
+              "sample_value": "ENDLESS TOUR",
+              "domain": {
+                "type": "enum",
+                "source": "host"
+              },
+              "root": "P04_Control_route_mode",
+              "value_root": "route_mode_Value",
+              "actions": {
+                "decrement": "route_mode_Prev",
+                "increment": "route_mode_Next"
+              },
+              "pivot": null,
+              "travel": null,
+              "value_layout": {
+                "width": 0.20299999999999999,
+                "height": 0.018269999999999998
+              }
+            },
+            {
+              "id": "route.curbProtection",
+              "kind": "toggle",
+              "label": "Curb protection",
+              "sample_value": "ON",
+              "domain": {
+                "type": "boolean"
+              },
+              "root": "P04_Control_route_curbProtection",
+              "value_root": "route_curbProtection_Value",
+              "actions": {
+                "toggle": "route_curbProtection_RockerPivot"
+              },
+              "pivot": "route_curbProtection_RockerPivot",
+              "travel": {
+                "axis": "X",
+                "degrees": [
+                  -8,
+                  8
+                ]
+              },
+              "value_layout": {
+                "width": 0.20299999999999999,
+                "height": 0.018269999999999998
+              }
+            },
+            {
+              "id": "route.cruiseSpeed",
+              "kind": "rotary",
+              "label": "Cruise speed",
+              "sample_value": "35",
+              "domain": {
+                "type": "number",
+                "source": "host",
+                "unit": "host"
+              },
+              "root": "P04_Control_route_cruiseSpeed",
+              "value_root": "route_cruiseSpeed_Value",
+              "actions": {
+                "adjust": "route_cruiseSpeed_RotaryPivot"
+              },
+              "pivot": "route_cruiseSpeed_RotaryPivot",
+              "travel": {
+                "axis": "Z",
+                "degrees": [
+                  -135,
+                  135
+                ]
+              },
+              "value_layout": {
+                "width": 0.20299999999999999,
+                "height": 0.018269999999999998
+              }
+            }
+          ],
+          "bounds": [
+            [
+              -0.3824999970197678,
+              -0.10200000050663947,
+              0.028999999905005097
+            ],
+            [
+              0.3824999970197678,
+              0.0965,
+              0.04856465211769802
+            ]
+          ]
+        },
+        "SecondaryDrawer": {
+          "file": "World_Portrait_Route_SecondaryDrawer_Faceplate_P05.glb",
+          "controls": [
+            {
+              "id": "route.routing",
+              "kind": "selector",
+              "label": "Route policy",
+              "sample_value": "CLASSIC",
+              "domain": {
+                "type": "enum",
+                "source": "host"
+              },
+              "root": "P04_Control_route_routing",
+              "value_root": "route_routing_Value",
+              "actions": {
+                "decrement": "route_routing_Prev",
+                "increment": "route_routing_Next"
+              },
+              "pivot": null,
+              "travel": null,
+              "value_layout": {
+                "width": 0.19836,
+                "height": 0.01914
+              }
+            },
+            {
+              "id": "route.autoDrive",
+              "kind": "toggle",
+              "label": "Auto drive",
+              "sample_value": "OFF",
+              "domain": {
+                "type": "boolean"
+              },
+              "root": "P04_Control_route_autoDrive",
+              "value_root": "route_autoDrive_Value",
+              "actions": {
+                "toggle": "route_autoDrive_RockerPivot"
+              },
+              "pivot": "route_autoDrive_RockerPivot",
+              "travel": {
+                "axis": "X",
+                "degrees": [
+                  -8,
+                  8
+                ]
+              },
+              "value_layout": {
+                "width": 0.19836,
+                "height": 0.01914
+              }
+            }
+          ],
+          "bounds": [
+            [
+              -0.3735000038146973,
+              -0.04499999982118606,
+              0.028999999905005097
+            ],
+            [
+              0.3735000038146973,
+              0.07141088601314496,
+              0.0484999183788462
+            ]
+          ]
+        }
+      },
+      "Terrain": {
+        "PrimaryDrawer": {
+          "file": "World_Portrait_Terrain_PrimaryDrawer_Faceplate_P05.glb",
+          "controls": [
+            {
+              "id": "terrain.profile",
+              "kind": "selector",
+              "label": "Terrain profile",
+              "sample_value": "CLASSIC",
+              "domain": {
+                "type": "enum",
+                "source": "host"
+              },
+              "root": "P04_Control_terrain_profile",
+              "value_root": "terrain_profile_Value",
+              "actions": {
+                "decrement": "terrain_profile_Prev",
+                "increment": "terrain_profile_Next"
+              },
+              "pivot": null,
+              "travel": null,
+              "value_layout": {
+                "width": 0.20299999999999999,
+                "height": 0.018269999999999998
+              }
+            },
+            {
+              "id": "terrain.grade",
+              "kind": "slider",
+              "label": "District grade",
+              "sample_value": "0.0",
+              "domain": {
+                "min": 0,
+                "max": 5,
+                "step": 0.1,
+                "unit": "percent"
+              },
+              "root": "P04_Control_terrain_grade",
+              "value_root": "terrain_grade_Value",
+              "actions": {
+                "adjust": "terrain_grade_SliderPivot"
+              },
+              "pivot": "terrain_grade_SliderPivot",
+              "travel": {
+                "axis": "X",
+                "min": 0.08140999999999998,
+                "max": 0.14259
+              },
+              "value_layout": {
+                "width": 0.20299999999999999,
+                "height": 0.018269999999999998
+              }
+            },
+            {
+              "id": "world.seed",
+              "kind": "rotary",
+              "label": "Scene seed",
+              "sample_value": "2606",
+              "domain": {
+                "min": 0,
+                "max": 4294967295,
+                "step": 1
+              },
+              "root": "P04_Control_world_seed",
+              "value_root": "world_seed_Value",
+              "actions": {
+                "adjust": "world_seed_RotaryPivot"
+              },
+              "pivot": "world_seed_RotaryPivot",
+              "travel": {
+                "axis": "Z",
+                "degrees": [
+                  -135,
+                  135
+                ]
+              },
+              "value_layout": {
+                "width": 0.20299999999999999,
+                "height": 0.018269999999999998
+              }
+            },
+            {
+              "id": "environment.theme",
+              "kind": "selector",
+              "label": "Environment",
+              "sample_value": "VICE COAST",
+              "domain": {
+                "type": "enum",
+                "source": "host"
+              },
+              "root": "P04_Control_environment_theme",
+              "value_root": "environment_theme_Value",
+              "actions": {
+                "decrement": "environment_theme_Prev",
+                "increment": "environment_theme_Next"
+              },
+              "pivot": null,
+              "travel": null,
+              "value_layout": {
+                "width": 0.20299999999999999,
+                "height": 0.018269999999999998
+              }
+            }
+          ],
+          "bounds": [
+            [
+              -0.3824999970197678,
+              -0.10200000050663947,
+              0.028999999905005097
+            ],
+            [
+              0.3824999970197678,
+              0.0965,
+              0.04856465211769802
+            ]
+          ]
+        },
+        "SecondaryDrawer": {
+          "file": "World_Portrait_Terrain_SecondaryDrawer_Faceplate_P05.glb",
+          "controls": [
+            {
+              "id": "terrain.regenerate",
+              "kind": "action",
+              "label": "Regenerate",
+              "sample_value": "APPLY",
+              "domain": {
+                "type": "action",
+                "proposed": true
+              },
+              "root": "P04_Control_terrain_regenerate",
+              "value_root": "terrain_regenerate_Value",
+              "actions": {
+                "activate": "terrain_regenerate_ActionCap"
+              },
+              "pivot": null,
+              "travel": null,
+              "value_layout": {
+                "width": 0.19836,
+                "height": 0.01914
+              }
+            },
+            {
+              "id": "route.curbProtection",
+              "kind": "toggle",
+              "label": "Curb protection",
+              "sample_value": "ON",
+              "domain": {
+                "type": "boolean"
+              },
+              "root": "P04_Control_route_curbProtection",
+              "value_root": "route_curbProtection_Value",
+              "actions": {
+                "toggle": "route_curbProtection_RockerPivot"
+              },
+              "pivot": "route_curbProtection_RockerPivot",
+              "travel": {
+                "axis": "X",
+                "degrees": [
+                  -8,
+                  8
+                ]
+              },
+              "value_layout": {
+                "width": 0.19836,
+                "height": 0.01914
+              }
+            }
+          ],
+          "bounds": [
+            [
+              -0.3735000038146973,
+              -0.04499999982118606,
+              0.028999999905005097
+            ],
+            [
+              0.3735000038146973,
+              0.07056878481043642,
+              0.04844986635490668
+            ]
+          ]
+        }
+      },
+      "Traffic": {
+        "PrimaryDrawer": {
+          "file": "World_Portrait_Traffic_PrimaryDrawer_Faceplate_P05.glb",
+          "controls": [
+            {
+              "id": "traffic.count",
+              "kind": "stepper",
+              "label": "Traffic agents",
+              "sample_value": "6",
+              "domain": {
+                "min": 0,
+                "max": 12,
+                "step": 1
+              },
+              "root": "P04_Control_traffic_count",
+              "value_root": "traffic_count_Value",
+              "actions": {
+                "decrement": "traffic_count_Prev",
+                "increment": "traffic_count_Next"
+              },
+              "pivot": null,
+              "travel": null,
+              "value_layout": {
+                "width": 0.20299999999999999,
+                "height": 0.018269999999999998
+              }
+            },
+            {
+              "id": "traffic.routing",
+              "kind": "selector",
+              "label": "Traffic routing",
+              "sample_value": "PERIMETER",
+              "domain": {
+                "type": "enum",
+                "source": "host"
+              },
+              "root": "P04_Control_traffic_routing",
+              "value_root": "traffic_routing_Value",
+              "actions": {
+                "decrement": "traffic_routing_Prev",
+                "increment": "traffic_routing_Next"
+              },
+              "pivot": null,
+              "travel": null,
+              "value_layout": {
+                "width": 0.20299999999999999,
+                "height": 0.018269999999999998
+              }
+            },
+            {
+              "id": "route.cruiseSpeed",
+              "kind": "rotary",
+              "label": "Cruise speed",
+              "sample_value": "35",
+              "domain": {
+                "type": "number",
+                "source": "host",
+                "unit": "host"
+              },
+              "root": "P04_Control_route_cruiseSpeed",
+              "value_root": "route_cruiseSpeed_Value",
+              "actions": {
+                "adjust": "route_cruiseSpeed_RotaryPivot"
+              },
+              "pivot": "route_cruiseSpeed_RotaryPivot",
+              "travel": {
+                "axis": "Z",
+                "degrees": [
+                  -135,
+                  135
+                ]
+              },
+              "value_layout": {
+                "width": 0.20299999999999999,
+                "height": 0.018269999999999998
+              }
+            },
+            {
+              "id": "route.curbProtection",
+              "kind": "toggle",
+              "label": "Curb protection",
+              "sample_value": "ON",
+              "domain": {
+                "type": "boolean"
+              },
+              "root": "P04_Control_route_curbProtection",
+              "value_root": "route_curbProtection_Value",
+              "actions": {
+                "toggle": "route_curbProtection_RockerPivot"
+              },
+              "pivot": "route_curbProtection_RockerPivot",
+              "travel": {
+                "axis": "X",
+                "degrees": [
+                  -8,
+                  8
+                ]
+              },
+              "value_layout": {
+                "width": 0.20299999999999999,
+                "height": 0.018269999999999998
+              }
+            }
+          ],
+          "bounds": [
+            [
+              -0.3824999970197678,
+              -0.10200000050663947,
+              0.028999999905005097
+            ],
+            [
+              0.3824999970197678,
+              0.0965,
+              0.04856465211769802
+            ]
+          ]
+        },
+        "SecondaryDrawer": {
+          "file": "World_Portrait_Traffic_SecondaryDrawer_Faceplate_P05.glb",
+          "controls": [
+            {
+              "id": "route.autoDrive",
+              "kind": "toggle",
+              "label": "Auto drive",
+              "sample_value": "OFF",
+              "domain": {
+                "type": "boolean"
+              },
+              "root": "P04_Control_route_autoDrive",
+              "value_root": "route_autoDrive_Value",
+              "actions": {
+                "toggle": "route_autoDrive_RockerPivot"
+              },
+              "pivot": "route_autoDrive_RockerPivot",
+              "travel": {
+                "axis": "X",
+                "degrees": [
+                  -8,
+                  8
+                ]
+              },
+              "value_layout": {
+                "width": 0.19836,
+                "height": 0.01914
+              }
+            },
+            {
+              "id": "traffic.reset",
+              "kind": "action",
+              "label": "Reset traffic",
+              "sample_value": "RESET",
+              "domain": {
+                "type": "action",
+                "proposed": true
+              },
+              "root": "P04_Control_traffic_reset",
+              "value_root": "traffic_reset_Value",
+              "actions": {
+                "activate": "traffic_reset_ActionCap"
+              },
+              "pivot": null,
+              "travel": null,
+              "value_layout": {
+                "width": 0.19836,
+                "height": 0.01914
+              }
+            }
+          ],
+          "bounds": [
+            [
+              -0.3735000038146973,
+              -0.04499999982118606,
+              0.028999999905005097
+            ],
+            [
+              0.3735000038146973,
+              0.07086148255100695,
+              0.048467263449544426
+            ]
+          ]
+        }
+      },
+      "Visuals": {
+        "PrimaryDrawer": {
+          "file": "World_Portrait_Visuals_PrimaryDrawer_Faceplate_P05.glb",
+          "controls": [
+            {
+              "id": "visual.timeOfDay",
+              "kind": "rotary",
+              "label": "Time of day",
+              "sample_value": "18.45",
+              "domain": {
+                "type": "number",
+                "source": "host",
+                "display": "HH.MM",
+                "proposed": true
+              },
+              "root": "P04_Control_visual_timeOfDay",
+              "value_root": "visual_timeOfDay_Value",
+              "actions": {
+                "adjust": "visual_timeOfDay_RotaryPivot"
+              },
+              "pivot": "visual_timeOfDay_RotaryPivot",
+              "travel": {
+                "axis": "Z",
+                "degrees": [
+                  -135,
+                  135
+                ]
+              },
+              "value_layout": {
+                "width": 0.20299999999999999,
+                "height": 0.018269999999999998
+              }
+            },
+            {
+              "id": "visual.weather",
+              "kind": "selector",
+              "label": "Weather",
+              "sample_value": "CLEAR",
+              "domain": {
+                "type": "enum",
+                "source": "host",
+                "proposed": true
+              },
+              "root": "P04_Control_visual_weather",
+              "value_root": "visual_weather_Value",
+              "actions": {
+                "decrement": "visual_weather_Prev",
+                "increment": "visual_weather_Next"
+              },
+              "pivot": null,
+              "travel": null,
+              "value_layout": {
+                "width": 0.20299999999999999,
+                "height": 0.018269999999999998
+              }
+            },
+            {
+              "id": "visual.lighting",
+              "kind": "slider",
+              "label": "Lighting",
+              "sample_value": "1.0",
+              "domain": {
+                "min": 0,
+                "max": 1,
+                "step": 0.05,
+                "proposed": true
+              },
+              "root": "P04_Control_visual_lighting",
+              "value_root": "visual_lighting_Value",
+              "actions": {
+                "adjust": "visual_lighting_SliderPivot"
+              },
+              "pivot": "visual_lighting_SliderPivot",
+              "travel": {
+                "axis": "X",
+                "min": 0.08140999999999998,
+                "max": 0.14259
+              },
+              "value_layout": {
+                "width": 0.20299999999999999,
+                "height": 0.018269999999999998
+              }
+            },
+            {
+              "id": "visual.season",
+              "kind": "selector",
+              "label": "Season",
+              "sample_value": "AUTUMN",
+              "domain": {
+                "type": "enum",
+                "source": "host",
+                "proposed": true
+              },
+              "root": "P04_Control_visual_season",
+              "value_root": "visual_season_Value",
+              "actions": {
+                "decrement": "visual_season_Prev",
+                "increment": "visual_season_Next"
+              },
+              "pivot": null,
+              "travel": null,
+              "value_layout": {
+                "width": 0.20299999999999999,
+                "height": 0.018269999999999998
+              }
+            }
+          ],
+          "carousel": null,
+          "bounds": [
+            [
+              -0.3824999970197678,
+              -0.10200000050663947,
+              0.028999999905005097
+            ],
+            [
+              0.3824999970197678,
+              0.0965,
+              0.04856465211769802
+            ]
+          ]
+        },
+        "SecondaryDrawer": {
+          "file": "World_Portrait_Visuals_SecondaryDrawer_Faceplate_P05.glb",
+          "controls": [
+            {
+              "id": "visual.cinematic",
+              "kind": "action",
+              "label": "Cinematic",
+              "sample_value": "VIEW",
+              "domain": {
+                "type": "action",
+                "proposed": true
+              },
+              "root": "P04_Control_visual_cinematic",
+              "value_root": "visual_cinematic_Value",
+              "actions": {
+                "activate": "visual_cinematic_ActionCap"
+              },
+              "pivot": null,
+              "travel": null,
+              "value_layout": {
+                "width": 0.19836,
+                "height": 0.01914
+              }
+            },
+            {
+              "id": "visual.camera",
+              "kind": "selector",
+              "label": "Camera",
+              "sample_value": "CHASE",
+              "domain": {
+                "type": "enum",
+                "source": "host",
+                "proposed": true
+              },
+              "root": "P04_Control_visual_camera",
+              "value_root": "visual_camera_Value",
+              "actions": {
+                "decrement": "visual_camera_Prev",
+                "increment": "visual_camera_Next"
+              },
+              "pivot": null,
+              "travel": null,
+              "value_layout": {
+                "width": 0.19836,
+                "height": 0.01914
+              }
+            }
+          ],
+          "carousel": null,
+          "bounds": [
+            [
+              -0.3735000038146973,
+              -0.04499999982118606,
+              0.028999999905005097
+            ],
+            [
+              0.3735000038146973,
+              0.0708786419937329,
+              0.048468283356457455
+            ]
+          ]
+        }
+      },
+      "Presets": {
+        "PrimaryDrawer": {
+          "file": "World_Portrait_Presets_PrimaryDrawer_Faceplate_P05.glb",
+          "controls": [],
+          "carousel": {
+            "pitch": 0.146,
+            "duration_ms": 220,
+            "slot_nodes": [
+              "P05_PresetSlot_0",
+              "P05_PresetSlot_1"
+            ],
+            "surface_nodes": [
+              "P05_PreviewSurface_0",
+              "P05_PreviewSurface_1"
+            ],
+            "label_nodes": [
+              "P05_PreviewLabel_0",
+              "P05_PreviewLabel_1"
+            ],
+            "sample_themes": [
+              "Blue Ridge Metro",
+              "Vice Coast",
+              "Downtown",
+              "Suburban",
+              "Rural"
+            ],
+            "material_names": [
+              "P05_Preview_Blue_Ridge_Metro",
+              "P05_Preview_Vice_Coast",
+              "P05_Preview_Downtown",
+              "P05_Preview_Suburban",
+              "P05_Preview_Rural"
+            ],
+            "actions": {
+              "decrement": "P05_Preset_decrement",
+              "increment": "P05_Preset_increment"
+            },
+            "clips": [
+              "PresetCarousel_Next",
+              "PresetCarousel_Previous"
+            ],
+            "host_policy": "Prepare incoming slot on requested side before clip; after clip recycle slot roles, keep selected slot centered, hide outgoing during rebind, no concurrent drawer motion. Rebind material and mesh glyph label from authoritative host catalog. Sample images illustrative only."
+          },
+          "bounds": [
+            [
+              -0.3564999998509884,
+              -0.09749999791383743,
+              0.028999999905005097
+            ],
+            [
+              0.3564999998509884,
+              0.0965,
+              0.04856465211769802
+            ]
+          ]
+        },
+        "SecondaryDrawer": {
+          "file": "World_Portrait_Presets_SecondaryDrawer_Faceplate_P05.glb",
+          "controls": [
+            {
+              "id": "environment.theme",
+              "kind": "selector",
+              "label": "Environment",
+              "sample_value": "BLUE RIDGE",
+              "domain": {
+                "type": "enum",
+                "source": "host"
+              },
+              "root": "P04_Control_environment_theme",
+              "value_root": "environment_theme_Value",
+              "actions": {
+                "decrement": "environment_theme_Prev",
+                "increment": "environment_theme_Next"
+              },
+              "pivot": null,
+              "travel": null,
+              "value_layout": {
+                "width": 0.19836,
+                "height": 0.01914
+              }
+            },
+            {
+              "id": "preset.apply",
+              "kind": "action",
+              "label": "Apply preset",
+              "sample_value": "APPLY",
+              "domain": {
+                "type": "action",
+                "proposed": true
+              },
+              "root": "P04_Control_preset_apply",
+              "value_root": "preset_apply_Value",
+              "actions": {
+                "activate": "preset_apply_ActionCap"
+              },
+              "pivot": null,
+              "travel": null,
+              "value_layout": {
+                "width": 0.19836,
+                "height": 0.01914
+              }
+            }
+          ],
+          "carousel": null,
+          "bounds": [
+            [
+              -0.3735000038146973,
+              -0.04499999982118606,
+              0.028999999905005097
+            ],
+            [
+              0.3735000038146973,
+              0.07058312761067202,
+              0.04845071884885687
+            ]
+          ]
+        }
+      }
+    },
+    "Landscape": {
+      "World": {
+        "PrimaryDrawer": {
+          "file": "World_Landscape_World_PrimaryDrawer_Faceplate_P05.glb",
+          "controls": [
+            {
+              "id": "environment.theme",
+              "kind": "selector",
+              "label": "Environment",
+              "sample_value": "VICE COAST",
+              "domain": {
+                "type": "enum",
+                "source": "host"
+              },
+              "root": "P04_Control_environment_theme",
+              "value_root": "environment_theme_Value",
+              "actions": {
+                "decrement": "environment_theme_Prev",
+                "increment": "environment_theme_Next"
+              },
+              "pivot": null,
+              "travel": null,
+              "value_layout": {
+                "width": 0.1566,
+                "height": 0.018269999999999998
+              }
+            },
+            {
+              "id": "road.topology",
+              "kind": "selector",
+              "label": "Road topology",
+              "sample_value": "BLUE RIDGE",
+              "domain": {
+                "type": "enum",
+                "source": "host"
+              },
+              "root": "P04_Control_road_topology",
+              "value_root": "road_topology_Value",
+              "actions": {
+                "decrement": "road_topology_Prev",
+                "increment": "road_topology_Next"
+              },
+              "pivot": null,
+              "travel": null,
+              "value_layout": {
+                "width": 0.1566,
+                "height": 0.018269999999999998
+              }
+            },
+            {
+              "id": "terrain.profile",
+              "kind": "selector",
+              "label": "Terrain profile",
+              "sample_value": "CLASSIC",
+              "domain": {
+                "type": "enum",
+                "source": "host"
+              },
+              "root": "P04_Control_terrain_profile",
+              "value_root": "terrain_profile_Value",
+              "actions": {
+                "decrement": "terrain_profile_Prev",
+                "increment": "terrain_profile_Next"
+              },
+              "pivot": null,
+              "travel": null,
+              "value_layout": {
+                "width": 0.1566,
+                "height": 0.018269999999999998
+              }
+            },
+            {
+              "id": "world.seed",
+              "kind": "rotary",
+              "label": "Scene seed",
+              "sample_value": "2606",
+              "domain": {
+                "min": 0,
+                "max": 4294967295,
+                "step": 1
+              },
+              "root": "P04_Control_world_seed",
+              "value_root": "world_seed_Value",
+              "actions": {
+                "adjust": "world_seed_RotaryPivot"
+              },
+              "pivot": "world_seed_RotaryPivot",
+              "travel": {
+                "axis": "Z",
+                "degrees": [
+                  -135,
+                  135
+                ]
+              },
+              "value_layout": {
+                "width": 0.1566,
+                "height": 0.018269999999999998
+              }
+            }
+          ],
+          "bounds": [
+            [
+              -0.29500000536441806,
+              -0.10200000050663947,
+              0.028999999905005097
+            ],
+            [
+              0.29500000536441806,
+              0.09350000000000001,
+              0.04856465211769802
+            ]
+          ]
+        },
+        "SecondaryDrawer": {
+          "file": "World_Landscape_World_SecondaryDrawer_Faceplate_P05.glb",
+          "controls": [
+            {
+              "id": "traffic.count",
+              "kind": "stepper",
+              "label": "Traffic agents",
+              "sample_value": "6",
+              "domain": {
+                "min": 0,
+                "max": 12,
+                "step": 1
+              },
+              "root": "P04_Control_traffic_count",
+              "value_root": "traffic_count_Value",
+              "actions": {
+                "decrement": "traffic_count_Prev",
+                "increment": "traffic_count_Next"
+              },
+              "pivot": null,
+              "travel": null,
+              "value_layout": {
+                "width": 0.14964,
+                "height": 0.01914
+              }
+            },
+            {
+              "id": "terrain.grade",
+              "kind": "slider",
+              "label": "District grade",
+              "sample_value": "0.0",
+              "domain": {
+                "min": 0,
+                "max": 5,
+                "step": 0.1,
+                "unit": "percent"
+              },
+              "root": "P04_Control_terrain_grade",
+              "value_root": "terrain_grade_Value",
+              "actions": {
+                "adjust": "terrain_grade_SliderPivot"
+              },
+              "pivot": "terrain_grade_SliderPivot",
+              "travel": {
+                "axis": "X",
+                "min": 0.0600108,
+                "max": 0.10510920000000001
+              },
+              "value_layout": {
+                "width": 0.14964,
+                "height": 0.01914
+              }
+            }
+          ],
+          "bounds": [
+            [
+              -0.28149999320507046,
+              -0.04499999982118606,
+              0.028999999905005097
+            ],
+            [
+              0.28149999320507046,
+              0.08303271351196026,
+              0.0484774409153042
+            ]
+          ]
+        }
+      },
+      "Route": {
+        "PrimaryDrawer": {
+          "file": "World_Landscape_Route_PrimaryDrawer_Faceplate_P05.glb",
+          "controls": [
+            {
+              "id": "road.topology",
+              "kind": "selector",
+              "label": "Road topology",
+              "sample_value": "BLUE RIDGE",
+              "domain": {
+                "type": "enum",
+                "source": "host"
+              },
+              "root": "P04_Control_road_topology",
+              "value_root": "road_topology_Value",
+              "actions": {
+                "decrement": "road_topology_Prev",
+                "increment": "road_topology_Next"
+              },
+              "pivot": null,
+              "travel": null,
+              "value_layout": {
+                "width": 0.1566,
+                "height": 0.018269999999999998
+              }
+            },
+            {
+              "id": "route.mode",
+              "kind": "selector",
+              "label": "Route mode",
+              "sample_value": "ENDLESS TOUR",
+              "domain": {
+                "type": "enum",
+                "source": "host"
+              },
+              "root": "P04_Control_route_mode",
+              "value_root": "route_mode_Value",
+              "actions": {
+                "decrement": "route_mode_Prev",
+                "increment": "route_mode_Next"
+              },
+              "pivot": null,
+              "travel": null,
+              "value_layout": {
+                "width": 0.1566,
+                "height": 0.018269999999999998
+              }
+            },
+            {
+              "id": "route.curbProtection",
+              "kind": "toggle",
+              "label": "Curb protection",
+              "sample_value": "ON",
+              "domain": {
+                "type": "boolean"
+              },
+              "root": "P04_Control_route_curbProtection",
+              "value_root": "route_curbProtection_Value",
+              "actions": {
+                "toggle": "route_curbProtection_RockerPivot"
+              },
+              "pivot": "route_curbProtection_RockerPivot",
+              "travel": {
+                "axis": "X",
+                "degrees": [
+                  -8,
+                  8
+                ]
+              },
+              "value_layout": {
+                "width": 0.1566,
+                "height": 0.018269999999999998
+              }
+            },
+            {
+              "id": "route.cruiseSpeed",
+              "kind": "rotary",
+              "label": "Cruise speed",
+              "sample_value": "35",
+              "domain": {
+                "type": "number",
+                "source": "host",
+                "unit": "host"
+              },
+              "root": "P04_Control_route_cruiseSpeed",
+              "value_root": "route_cruiseSpeed_Value",
+              "actions": {
+                "adjust": "route_cruiseSpeed_RotaryPivot"
+              },
+              "pivot": "route_cruiseSpeed_RotaryPivot",
+              "travel": {
+                "axis": "Z",
+                "degrees": [
+                  -135,
+                  135
+                ]
+              },
+              "value_layout": {
+                "width": 0.1566,
+                "height": 0.018269999999999998
+              }
+            }
+          ],
+          "bounds": [
+            [
+              -0.29500000536441806,
+              -0.10200000050663947,
+              0.028999999905005097
+            ],
+            [
+              0.29500000536441806,
+              0.09350000000000001,
+              0.04856465211769802
+            ]
+          ]
+        },
+        "SecondaryDrawer": {
+          "file": "World_Landscape_Route_SecondaryDrawer_Faceplate_P05.glb",
+          "controls": [
+            {
+              "id": "route.routing",
+              "kind": "selector",
+              "label": "Route policy",
+              "sample_value": "CLASSIC",
+              "domain": {
+                "type": "enum",
+                "source": "host"
+              },
+              "root": "P04_Control_route_routing",
+              "value_root": "route_routing_Value",
+              "actions": {
+                "decrement": "route_routing_Prev",
+                "increment": "route_routing_Next"
+              },
+              "pivot": null,
+              "travel": null,
+              "value_layout": {
+                "width": 0.14964,
+                "height": 0.01914
+              }
+            },
+            {
+              "id": "route.autoDrive",
+              "kind": "toggle",
+              "label": "Auto drive",
+              "sample_value": "OFF",
+              "domain": {
+                "type": "boolean"
+              },
+              "root": "P04_Control_route_autoDrive",
+              "value_root": "route_autoDrive_Value",
+              "actions": {
+                "toggle": "route_autoDrive_RockerPivot"
+              },
+              "pivot": "route_autoDrive_RockerPivot",
+              "travel": {
+                "axis": "X",
+                "degrees": [
+                  -8,
+                  8
+                ]
+              },
+              "value_layout": {
+                "width": 0.14964,
+                "height": 0.01914
+              }
+            }
+          ],
+          "bounds": [
+            [
+              -0.28149999320507046,
+              -0.04499999982118606,
+              0.028999999905005097
+            ],
+            [
+              0.28149999320507046,
+              0.08341088601314496,
+              0.0484999183788462
+            ]
+          ]
+        }
+      },
+      "Terrain": {
+        "PrimaryDrawer": {
+          "file": "World_Landscape_Terrain_PrimaryDrawer_Faceplate_P05.glb",
+          "controls": [
+            {
+              "id": "terrain.profile",
+              "kind": "selector",
+              "label": "Terrain profile",
+              "sample_value": "CLASSIC",
+              "domain": {
+                "type": "enum",
+                "source": "host"
+              },
+              "root": "P04_Control_terrain_profile",
+              "value_root": "terrain_profile_Value",
+              "actions": {
+                "decrement": "terrain_profile_Prev",
+                "increment": "terrain_profile_Next"
+              },
+              "pivot": null,
+              "travel": null,
+              "value_layout": {
+                "width": 0.1566,
+                "height": 0.018269999999999998
+              }
+            },
+            {
+              "id": "terrain.grade",
+              "kind": "slider",
+              "label": "District grade",
+              "sample_value": "0.0",
+              "domain": {
+                "min": 0,
+                "max": 5,
+                "step": 0.1,
+                "unit": "percent"
+              },
+              "root": "P04_Control_terrain_grade",
+              "value_root": "terrain_grade_Value",
+              "actions": {
+                "adjust": "terrain_grade_SliderPivot"
+              },
+              "pivot": "terrain_grade_SliderPivot",
+              "travel": {
+                "axis": "X",
+                "min": 0.062802,
+                "max": 0.10999800000000001
+              },
+              "value_layout": {
+                "width": 0.1566,
+                "height": 0.018269999999999998
+              }
+            },
+            {
+              "id": "world.seed",
+              "kind": "rotary",
+              "label": "Scene seed",
+              "sample_value": "2606",
+              "domain": {
+                "min": 0,
+                "max": 4294967295,
+                "step": 1
+              },
+              "root": "P04_Control_world_seed",
+              "value_root": "world_seed_Value",
+              "actions": {
+                "adjust": "world_seed_RotaryPivot"
+              },
+              "pivot": "world_seed_RotaryPivot",
+              "travel": {
+                "axis": "Z",
+                "degrees": [
+                  -135,
+                  135
+                ]
+              },
+              "value_layout": {
+                "width": 0.1566,
+                "height": 0.018269999999999998
+              }
+            },
+            {
+              "id": "environment.theme",
+              "kind": "selector",
+              "label": "Environment",
+              "sample_value": "VICE COAST",
+              "domain": {
+                "type": "enum",
+                "source": "host"
+              },
+              "root": "P04_Control_environment_theme",
+              "value_root": "environment_theme_Value",
+              "actions": {
+                "decrement": "environment_theme_Prev",
+                "increment": "environment_theme_Next"
+              },
+              "pivot": null,
+              "travel": null,
+              "value_layout": {
+                "width": 0.1566,
+                "height": 0.018269999999999998
+              }
+            }
+          ],
+          "bounds": [
+            [
+              -0.29500000536441806,
+              -0.10200000050663947,
+              0.028999999905005097
+            ],
+            [
+              0.29500000536441806,
+              0.09350000000000001,
+              0.04856465211769802
+            ]
+          ]
+        },
+        "SecondaryDrawer": {
+          "file": "World_Landscape_Terrain_SecondaryDrawer_Faceplate_P05.glb",
+          "controls": [
+            {
+              "id": "terrain.regenerate",
+              "kind": "action",
+              "label": "Regenerate",
+              "sample_value": "APPLY",
+              "domain": {
+                "type": "action",
+                "proposed": true
+              },
+              "root": "P04_Control_terrain_regenerate",
+              "value_root": "terrain_regenerate_Value",
+              "actions": {
+                "activate": "terrain_regenerate_ActionCap"
+              },
+              "pivot": null,
+              "travel": null,
+              "value_layout": {
+                "width": 0.14964,
+                "height": 0.01914
+              }
+            },
+            {
+              "id": "route.curbProtection",
+              "kind": "toggle",
+              "label": "Curb protection",
+              "sample_value": "ON",
+              "domain": {
+                "type": "boolean"
+              },
+              "root": "P04_Control_route_curbProtection",
+              "value_root": "route_curbProtection_Value",
+              "actions": {
+                "toggle": "route_curbProtection_RockerPivot"
+              },
+              "pivot": "route_curbProtection_RockerPivot",
+              "travel": {
+                "axis": "X",
+                "degrees": [
+                  -8,
+                  8
+                ]
+              },
+              "value_layout": {
+                "width": 0.14964,
+                "height": 0.01914
+              }
+            }
+          ],
+          "bounds": [
+            [
+              -0.28149999320507046,
+              -0.04499999982118606,
+              0.028999999905005097
+            ],
+            [
+              0.28149999320507046,
+              0.08256878481043642,
+              0.04844986635490668
+            ]
+          ]
+        }
+      },
+      "Traffic": {
+        "PrimaryDrawer": {
+          "file": "World_Landscape_Traffic_PrimaryDrawer_Faceplate_P05.glb",
+          "controls": [
+            {
+              "id": "traffic.count",
+              "kind": "stepper",
+              "label": "Traffic agents",
+              "sample_value": "6",
+              "domain": {
+                "min": 0,
+                "max": 12,
+                "step": 1
+              },
+              "root": "P04_Control_traffic_count",
+              "value_root": "traffic_count_Value",
+              "actions": {
+                "decrement": "traffic_count_Prev",
+                "increment": "traffic_count_Next"
+              },
+              "pivot": null,
+              "travel": null,
+              "value_layout": {
+                "width": 0.1566,
+                "height": 0.018269999999999998
+              }
+            },
+            {
+              "id": "traffic.routing",
+              "kind": "selector",
+              "label": "Traffic routing",
+              "sample_value": "PERIMETER",
+              "domain": {
+                "type": "enum",
+                "source": "host"
+              },
+              "root": "P04_Control_traffic_routing",
+              "value_root": "traffic_routing_Value",
+              "actions": {
+                "decrement": "traffic_routing_Prev",
+                "increment": "traffic_routing_Next"
+              },
+              "pivot": null,
+              "travel": null,
+              "value_layout": {
+                "width": 0.1566,
+                "height": 0.018269999999999998
+              }
+            },
+            {
+              "id": "route.cruiseSpeed",
+              "kind": "rotary",
+              "label": "Cruise speed",
+              "sample_value": "35",
+              "domain": {
+                "type": "number",
+                "source": "host",
+                "unit": "host"
+              },
+              "root": "P04_Control_route_cruiseSpeed",
+              "value_root": "route_cruiseSpeed_Value",
+              "actions": {
+                "adjust": "route_cruiseSpeed_RotaryPivot"
+              },
+              "pivot": "route_cruiseSpeed_RotaryPivot",
+              "travel": {
+                "axis": "Z",
+                "degrees": [
+                  -135,
+                  135
+                ]
+              },
+              "value_layout": {
+                "width": 0.1566,
+                "height": 0.018269999999999998
+              }
+            },
+            {
+              "id": "route.curbProtection",
+              "kind": "toggle",
+              "label": "Curb protection",
+              "sample_value": "ON",
+              "domain": {
+                "type": "boolean"
+              },
+              "root": "P04_Control_route_curbProtection",
+              "value_root": "route_curbProtection_Value",
+              "actions": {
+                "toggle": "route_curbProtection_RockerPivot"
+              },
+              "pivot": "route_curbProtection_RockerPivot",
+              "travel": {
+                "axis": "X",
+                "degrees": [
+                  -8,
+                  8
+                ]
+              },
+              "value_layout": {
+                "width": 0.1566,
+                "height": 0.018269999999999998
+              }
+            }
+          ],
+          "bounds": [
+            [
+              -0.29500000536441806,
+              -0.10200000050663947,
+              0.028999999905005097
+            ],
+            [
+              0.29500000536441806,
+              0.09350000000000001,
+              0.04856465211769802
+            ]
+          ]
+        },
+        "SecondaryDrawer": {
+          "file": "World_Landscape_Traffic_SecondaryDrawer_Faceplate_P05.glb",
+          "controls": [
+            {
+              "id": "route.autoDrive",
+              "kind": "toggle",
+              "label": "Auto drive",
+              "sample_value": "OFF",
+              "domain": {
+                "type": "boolean"
+              },
+              "root": "P04_Control_route_autoDrive",
+              "value_root": "route_autoDrive_Value",
+              "actions": {
+                "toggle": "route_autoDrive_RockerPivot"
+              },
+              "pivot": "route_autoDrive_RockerPivot",
+              "travel": {
+                "axis": "X",
+                "degrees": [
+                  -8,
+                  8
+                ]
+              },
+              "value_layout": {
+                "width": 0.14964,
+                "height": 0.01914
+              }
+            },
+            {
+              "id": "traffic.reset",
+              "kind": "action",
+              "label": "Reset traffic",
+              "sample_value": "RESET",
+              "domain": {
+                "type": "action",
+                "proposed": true
+              },
+              "root": "P04_Control_traffic_reset",
+              "value_root": "traffic_reset_Value",
+              "actions": {
+                "activate": "traffic_reset_ActionCap"
+              },
+              "pivot": null,
+              "travel": null,
+              "value_layout": {
+                "width": 0.14964,
+                "height": 0.01914
+              }
+            }
+          ],
+          "bounds": [
+            [
+              -0.28149999320507046,
+              -0.04499999982118606,
+              0.028999999905005097
+            ],
+            [
+              0.28149999320507046,
+              0.08286148255100695,
+              0.048467263449544426
+            ]
+          ]
+        }
+      },
+      "Visuals": {
+        "PrimaryDrawer": {
+          "file": "World_Landscape_Visuals_PrimaryDrawer_Faceplate_P05.glb",
+          "controls": [
+            {
+              "id": "visual.timeOfDay",
+              "kind": "rotary",
+              "label": "Time of day",
+              "sample_value": "18.45",
+              "domain": {
+                "type": "number",
+                "source": "host",
+                "display": "HH.MM",
+                "proposed": true
+              },
+              "root": "P04_Control_visual_timeOfDay",
+              "value_root": "visual_timeOfDay_Value",
+              "actions": {
+                "adjust": "visual_timeOfDay_RotaryPivot"
+              },
+              "pivot": "visual_timeOfDay_RotaryPivot",
+              "travel": {
+                "axis": "Z",
+                "degrees": [
+                  -135,
+                  135
+                ]
+              },
+              "value_layout": {
+                "width": 0.1566,
+                "height": 0.018269999999999998
+              }
+            },
+            {
+              "id": "visual.weather",
+              "kind": "selector",
+              "label": "Weather",
+              "sample_value": "CLEAR",
+              "domain": {
+                "type": "enum",
+                "source": "host",
+                "proposed": true
+              },
+              "root": "P04_Control_visual_weather",
+              "value_root": "visual_weather_Value",
+              "actions": {
+                "decrement": "visual_weather_Prev",
+                "increment": "visual_weather_Next"
+              },
+              "pivot": null,
+              "travel": null,
+              "value_layout": {
+                "width": 0.1566,
+                "height": 0.018269999999999998
+              }
+            },
+            {
+              "id": "visual.lighting",
+              "kind": "slider",
+              "label": "Lighting",
+              "sample_value": "1.0",
+              "domain": {
+                "min": 0,
+                "max": 1,
+                "step": 0.05,
+                "proposed": true
+              },
+              "root": "P04_Control_visual_lighting",
+              "value_root": "visual_lighting_Value",
+              "actions": {
+                "adjust": "visual_lighting_SliderPivot"
+              },
+              "pivot": "visual_lighting_SliderPivot",
+              "travel": {
+                "axis": "X",
+                "min": 0.062802,
+                "max": 0.10999800000000001
+              },
+              "value_layout": {
+                "width": 0.1566,
+                "height": 0.018269999999999998
+              }
+            },
+            {
+              "id": "visual.season",
+              "kind": "selector",
+              "label": "Season",
+              "sample_value": "AUTUMN",
+              "domain": {
+                "type": "enum",
+                "source": "host",
+                "proposed": true
+              },
+              "root": "P04_Control_visual_season",
+              "value_root": "visual_season_Value",
+              "actions": {
+                "decrement": "visual_season_Prev",
+                "increment": "visual_season_Next"
+              },
+              "pivot": null,
+              "travel": null,
+              "value_layout": {
+                "width": 0.1566,
+                "height": 0.018269999999999998
+              }
+            }
+          ],
+          "carousel": null,
+          "bounds": [
+            [
+              -0.29500000536441806,
+              -0.10200000050663947,
+              0.028999999905005097
+            ],
+            [
+              0.29500000536441806,
+              0.09350000000000001,
+              0.04856465211769802
+            ]
+          ]
+        },
+        "SecondaryDrawer": {
+          "file": "World_Landscape_Visuals_SecondaryDrawer_Faceplate_P05.glb",
+          "controls": [
+            {
+              "id": "visual.cinematic",
+              "kind": "action",
+              "label": "Cinematic",
+              "sample_value": "VIEW",
+              "domain": {
+                "type": "action",
+                "proposed": true
+              },
+              "root": "P04_Control_visual_cinematic",
+              "value_root": "visual_cinematic_Value",
+              "actions": {
+                "activate": "visual_cinematic_ActionCap"
+              },
+              "pivot": null,
+              "travel": null,
+              "value_layout": {
+                "width": 0.14964,
+                "height": 0.01914
+              }
+            },
+            {
+              "id": "visual.camera",
+              "kind": "selector",
+              "label": "Camera",
+              "sample_value": "CHASE",
+              "domain": {
+                "type": "enum",
+                "source": "host",
+                "proposed": true
+              },
+              "root": "P04_Control_visual_camera",
+              "value_root": "visual_camera_Value",
+              "actions": {
+                "decrement": "visual_camera_Prev",
+                "increment": "visual_camera_Next"
+              },
+              "pivot": null,
+              "travel": null,
+              "value_layout": {
+                "width": 0.14964,
+                "height": 0.01914
+              }
+            }
+          ],
+          "carousel": null,
+          "bounds": [
+            [
+              -0.28149999320507046,
+              -0.04499999982118606,
+              0.028999999905005097
+            ],
+            [
+              0.28149999320507046,
+              0.08287864199373289,
+              0.048468283356457455
+            ]
+          ]
+        }
+      },
+      "Presets": {
+        "PrimaryDrawer": {
+          "file": "World_Landscape_Presets_PrimaryDrawer_Faceplate_P05.glb",
+          "controls": [],
+          "carousel": {
+            "pitch": 0.108,
+            "duration_ms": 220,
+            "slot_nodes": [
+              "P05_PresetSlot_0",
+              "P05_PresetSlot_1"
+            ],
+            "surface_nodes": [
+              "P05_PreviewSurface_0",
+              "P05_PreviewSurface_1"
+            ],
+            "label_nodes": [
+              "P05_PreviewLabel_0",
+              "P05_PreviewLabel_1"
+            ],
+            "sample_themes": [
+              "Blue Ridge Metro",
+              "Vice Coast",
+              "Downtown",
+              "Suburban",
+              "Rural"
+            ],
+            "material_names": [
+              "P05_Preview_Blue_Ridge_Metro",
+              "P05_Preview_Vice_Coast",
+              "P05_Preview_Downtown",
+              "P05_Preview_Suburban",
+              "P05_Preview_Rural"
+            ],
+            "actions": {
+              "decrement": "P05_Preset_decrement",
+              "increment": "P05_Preset_increment"
+            },
+            "clips": [
+              "PresetCarousel_Next",
+              "PresetCarousel_Previous"
+            ],
+            "host_policy": "Prepare incoming slot on requested side before clip; after clip recycle slot roles, keep selected slot centered, hide outgoing during rebind, no concurrent drawer motion. Rebind material and mesh glyph label from authoritative host catalog. Sample images illustrative only."
+          },
+          "bounds": [
+            [
+              -0.2794999998509884,
+              -0.09749999791383743,
+              0.028999999905005097
+            ],
+            [
+              0.2794999998509884,
+              0.09350000000000001,
+              0.04856465211769802
+            ]
+          ]
+        },
+        "SecondaryDrawer": {
+          "file": "World_Landscape_Presets_SecondaryDrawer_Faceplate_P05.glb",
+          "controls": [
+            {
+              "id": "environment.theme",
+              "kind": "selector",
+              "label": "Environment",
+              "sample_value": "BLUE RIDGE",
+              "domain": {
+                "type": "enum",
+                "source": "host"
+              },
+              "root": "P04_Control_environment_theme",
+              "value_root": "environment_theme_Value",
+              "actions": {
+                "decrement": "environment_theme_Prev",
+                "increment": "environment_theme_Next"
+              },
+              "pivot": null,
+              "travel": null,
+              "value_layout": {
+                "width": 0.14964,
+                "height": 0.01914
+              }
+            },
+            {
+              "id": "preset.apply",
+              "kind": "action",
+              "label": "Apply preset",
+              "sample_value": "APPLY",
+              "domain": {
+                "type": "action",
+                "proposed": true
+              },
+              "root": "P04_Control_preset_apply",
+              "value_root": "preset_apply_Value",
+              "actions": {
+                "activate": "preset_apply_ActionCap"
+              },
+              "pivot": null,
+              "travel": null,
+              "value_layout": {
+                "width": 0.14964,
+                "height": 0.01914
+              }
+            }
+          ],
+          "carousel": null,
+          "bounds": [
+            [
+              -0.28149999320507046,
+              -0.04499999982118606,
+              0.028999999905005097
+            ],
+            [
+              0.28149999320507046,
+              0.08258312761067202,
+              0.04845071884885687
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "carousel_interlock": "Use existing host clock; only animate while Presets primary drawer deployed and settled. Settle/cancel on category switch, cinema, map focus, or drawer retraction.",
+  "master_pattern": "World_{orientation}_Master_P06.glb",
+  "cinema_restore_node": "P06_CinemaRestore",
+  "map_snapshot": {
+    "revision": "change on any data change",
+    "vehicle": "{x,z,headingRad clockwise from north}",
+    "metersAcross": "positive world meters at zoom=1",
+    "roads": "arrays of {x,z} polylines",
+    "route": "array of {x,z} points"
+  },
+  "p07": {
+    "runtime_pack_pattern": "World_{orientation}_RuntimePack_P07.glb",
+    "standalone_master_pattern": "World_{orientation}_Master_P07.glb",
+    "loader_policy": "one pack per orientation, source-local groups detached before rendering",
+    "preview_cache_capacity": 4,
+    "preview_max_concurrent_loads": 2,
+    "glyph_limit_per_readout": 40,
+    "inactive_glyph_batches_per_readout": 8,
+    "resource_policy": "exact payload deduplication; no geometry decimation; host-owned clock; only one category mounted",
+    "validation_scope": "offline GLB checks, Trimesh import, controller and mock Three scene graph tests; no actual WebGL or physical device test"
+  },
+  "p08": {
+    "runtime_pack_pattern": "World_{orientation}_RuntimePack_P08.glb",
+    "standalone_master_pattern": "World_{orientation}_Master_P08.glb",
+    "inherits": "P07",
+    "material_policy": "authored texture slots; toned carbon; no transmission lens; existing map surface unchanged",
+    "benchmark": "runtime/benchmark.mjs"
+  },
+  "p09": {
+    "actions": {
+      "Portrait": {
+        "P082_UtilityBank_View": {
+          "command": "workspace.view",
+          "confidence": "confirmed_screenshot",
+          "press_pivot": "P082_UtilityBank_View_PressPivot",
+          "press_depth": 0.0015,
+          "label": "VIEW"
+        },
+        "P082_UtilityBank_Mini": {
+          "command": "presentation.mini",
+          "confidence": "confirmed_screenshot",
+          "press_pivot": "P082_UtilityBank_Mini_PressPivot",
+          "press_depth": 0.0015,
+          "label": "MINI"
+        },
+        "P082_UtilityBank_Classic": {
+          "command": "presentation.classic",
+          "confidence": "confirmed_screenshot",
+          "press_pivot": "P082_UtilityBank_Classic_PressPivot",
+          "press_depth": 0.0015,
+          "label": "CLASSIC"
+        },
+        "P082_UtilityBank_Inspector": {
+          "command": "workspace.inspector",
+          "confidence": "proposed_or_unverified_host",
+          "press_pivot": "P082_UtilityBank_Inspector_PressPivot",
+          "press_depth": 0.0015,
+          "label": "INSPECT"
+        },
+        "P082_DockBank_Left": {
+          "command": "panel.dock.left",
+          "confidence": "confirmed_screenshot",
+          "press_pivot": "P082_DockBank_Left_PressPivot",
+          "press_depth": 0.0015,
+          "label": "LEFT"
+        },
+        "P082_DockBank_Bottom": {
+          "command": "panel.dock.bottom",
+          "confidence": "confirmed_screenshot",
+          "press_pivot": "P082_DockBank_Bottom_PressPivot",
+          "press_depth": 0.0015,
+          "label": "BOTTOM"
+        },
+        "P082_DockBank_Right": {
+          "command": "panel.dock.right",
+          "confidence": "confirmed_screenshot",
+          "press_pivot": "P082_DockBank_Right_PressPivot",
+          "press_depth": 0.0015,
+          "label": "RIGHT"
+        },
+        "P082_DockBank_Close": {
+          "command": "panel.close",
+          "confidence": "confirmed_screenshot",
+          "press_pivot": "P082_DockBank_Close_PressPivot",
+          "press_depth": 0.0015,
+          "label": "CLOSE"
+        },
+        "P082_Pagination_Previous": {
+          "command": "panel.page.previous",
+          "confidence": "confirmed_screenshot",
+          "press_pivot": "P082_Pagination_Previous_PressPivot",
+          "press_depth": 0.0015,
+          "label": "<"
+        },
+        "P082_Pagination_Next": {
+          "command": "panel.page.next",
+          "confidence": "confirmed_screenshot",
+          "press_pivot": "P082_Pagination_Next_PressPivot",
+          "press_depth": 0.0015,
+          "label": ">"
+        },
+        "P082_Cornering_Previous": {
+          "command": "cornering.mode.previous",
+          "confidence": "confirmed_screenshot",
+          "press_pivot": "P082_Cornering_Previous_PressPivot",
+          "press_depth": 0.0015,
+          "label": "<"
+        },
+        "P082_Cornering_Next": {
+          "command": "cornering.mode.next",
+          "confidence": "confirmed_screenshot",
+          "press_pivot": "P082_Cornering_Next_PressPivot",
+          "press_depth": 0.0015,
+          "label": ">"
+        },
+        "P082_TrafficRouting_Previous": {
+          "command": "traffic.routing.previous",
+          "confidence": "confirmed_screenshot",
+          "press_pivot": "P082_TrafficRouting_Previous_PressPivot",
+          "press_depth": 0.0015,
+          "label": "<"
+        },
+        "P082_TrafficRouting_Next": {
+          "command": "traffic.routing.next",
+          "confidence": "confirmed_screenshot",
+          "press_pivot": "P082_TrafficRouting_Next_PressPivot",
+          "press_depth": 0.0015,
+          "label": ">"
+        },
+        "P082_SeedEntry_Key_1": {
+          "command": "seed.digit.1",
+          "confidence": "proposed_or_unverified_host",
+          "press_pivot": "P082_SeedEntry_Key_1_PressPivot",
+          "press_depth": 0.0015,
+          "label": "1"
+        },
+        "P082_SeedEntry_Key_2": {
+          "command": "seed.digit.2",
+          "confidence": "proposed_or_unverified_host",
+          "press_pivot": "P082_SeedEntry_Key_2_PressPivot",
+          "press_depth": 0.0015,
+          "label": "2"
+        },
+        "P082_SeedEntry_Key_3": {
+          "command": "seed.digit.3",
+          "confidence": "proposed_or_unverified_host",
+          "press_pivot": "P082_SeedEntry_Key_3_PressPivot",
+          "press_depth": 0.0015,
+          "label": "3"
+        },
+        "P082_SeedEntry_Key_4": {
+          "command": "seed.digit.4",
+          "confidence": "proposed_or_unverified_host",
+          "press_pivot": "P082_SeedEntry_Key_4_PressPivot",
+          "press_depth": 0.0015,
+          "label": "4"
+        },
+        "P082_SeedEntry_Key_5": {
+          "command": "seed.digit.5",
+          "confidence": "proposed_or_unverified_host",
+          "press_pivot": "P082_SeedEntry_Key_5_PressPivot",
+          "press_depth": 0.0015,
+          "label": "5"
+        },
+        "P082_SeedEntry_Key_6": {
+          "command": "seed.digit.6",
+          "confidence": "proposed_or_unverified_host",
+          "press_pivot": "P082_SeedEntry_Key_6_PressPivot",
+          "press_depth": 0.0015,
+          "label": "6"
+        },
+        "P082_SeedEntry_Key_7": {
+          "command": "seed.digit.7",
+          "confidence": "proposed_or_unverified_host",
+          "press_pivot": "P082_SeedEntry_Key_7_PressPivot",
+          "press_depth": 0.0015,
+          "label": "7"
+        },
+        "P082_SeedEntry_Key_8": {
+          "command": "seed.digit.8",
+          "confidence": "proposed_or_unverified_host",
+          "press_pivot": "P082_SeedEntry_Key_8_PressPivot",
+          "press_depth": 0.0015,
+          "label": "8"
+        },
+        "P082_SeedEntry_Key_9": {
+          "command": "seed.digit.9",
+          "confidence": "proposed_or_unverified_host",
+          "press_pivot": "P082_SeedEntry_Key_9_PressPivot",
+          "press_depth": 0.0015,
+          "label": "9"
+        },
+        "P082_SeedEntry_Key_CLEAR": {
+          "command": "seed.clear",
+          "confidence": "proposed_or_unverified_host",
+          "press_pivot": "P082_SeedEntry_Key_CLEAR_PressPivot",
+          "press_depth": 0.0015,
+          "label": "CLEAR"
+        },
+        "P082_SeedEntry_Key_DEL": {
+          "command": "seed.del",
+          "confidence": "proposed_or_unverified_host",
+          "press_pivot": "P082_SeedEntry_Key_DEL_PressPivot",
+          "press_depth": 0.0015,
+          "label": "DEL"
+        },
+        "P082_SeedEntry_Key_0": {
+          "command": "seed.digit.0",
+          "confidence": "proposed_or_unverified_host",
+          "press_pivot": "P082_SeedEntry_Key_0_PressPivot",
+          "press_depth": 0.0015,
+          "label": "0"
+        },
+        "P082_SeedEntry_Key_OK": {
+          "command": "seed.ok",
+          "confidence": "proposed_or_unverified_host",
+          "press_pivot": "P082_SeedEntry_Key_OK_PressPivot",
+          "press_depth": 0.0015,
+          "label": "OK"
+        },
+        "P082_ViewControls_Top": {
+          "command": "camera.top",
+          "confidence": "proposed_or_unverified_host",
+          "press_pivot": "P082_ViewControls_Top_PressPivot",
+          "press_depth": 0.0015,
+          "label": "TOP"
+        },
+        "P082_ViewControls_Orbit": {
+          "command": "camera.orbit",
+          "confidence": "proposed_or_unverified_host",
+          "press_pivot": "P082_ViewControls_Orbit_PressPivot",
+          "press_depth": 0.0015,
+          "label": "ORBIT"
+        },
+        "P082_ViewControls_Chase": {
+          "command": "camera.chase",
+          "confidence": "proposed_or_unverified_host",
+          "press_pivot": "P082_ViewControls_Chase_PressPivot",
+          "press_depth": 0.0015,
+          "label": "CHASE"
+        },
+        "P082_ViewControls_Free": {
+          "command": "camera.free",
+          "confidence": "proposed_or_unverified_host",
+          "press_pivot": "P082_ViewControls_Free_PressPivot",
+          "press_depth": 0.0015,
+          "label": "FREE"
+        },
+        "P082_ViewControls_Frame": {
+          "command": "camera.frame",
+          "confidence": "proposed_or_unverified_host",
+          "press_pivot": "P082_ViewControls_Frame_PressPivot",
+          "press_depth": 0.0015,
+          "label": "FRAME"
+        },
+        "P082_ViewControls_Projection": {
+          "command": "camera.projection.toggle",
+          "confidence": "proposed_or_unverified_host",
+          "press_pivot": "P082_ViewControls_Projection_PressPivot",
+          "press_depth": 0.0015,
+          "label": "PROJECTION"
+        },
+        "P082_ViewControls_Close": {
+          "command": "view.close",
+          "confidence": "proposed_or_unverified_host",
+          "press_pivot": "P082_ViewControls_Close_PressPivot",
+          "press_depth": 0.0015,
+          "label": "CLOSE"
+        }
+      },
+      "Landscape": {
+        "P082_UtilityBank_View": {
+          "command": "workspace.view",
+          "confidence": "confirmed_screenshot",
+          "press_pivot": "P082_UtilityBank_View_PressPivot",
+          "press_depth": 0.0015,
+          "label": "VIEW"
+        },
+        "P082_UtilityBank_Mini": {
+          "command": "presentation.mini",
+          "confidence": "confirmed_screenshot",
+          "press_pivot": "P082_UtilityBank_Mini_PressPivot",
+          "press_depth": 0.0015,
+          "label": "MINI"
+        },
+        "P082_UtilityBank_Classic": {
+          "command": "presentation.classic",
+          "confidence": "confirmed_screenshot",
+          "press_pivot": "P082_UtilityBank_Classic_PressPivot",
+          "press_depth": 0.0015,
+          "label": "CLASSIC"
+        },
+        "P082_UtilityBank_Inspector": {
+          "command": "workspace.inspector",
+          "confidence": "proposed_or_unverified_host",
+          "press_pivot": "P082_UtilityBank_Inspector_PressPivot",
+          "press_depth": 0.0015,
+          "label": "INSPECT"
+        },
+        "P082_DockBank_Left": {
+          "command": "panel.dock.left",
+          "confidence": "confirmed_screenshot",
+          "press_pivot": "P082_DockBank_Left_PressPivot",
+          "press_depth": 0.0015,
+          "label": "LEFT"
+        },
+        "P082_DockBank_Bottom": {
+          "command": "panel.dock.bottom",
+          "confidence": "confirmed_screenshot",
+          "press_pivot": "P082_DockBank_Bottom_PressPivot",
+          "press_depth": 0.0015,
+          "label": "BOTTOM"
+        },
+        "P082_DockBank_Right": {
+          "command": "panel.dock.right",
+          "confidence": "confirmed_screenshot",
+          "press_pivot": "P082_DockBank_Right_PressPivot",
+          "press_depth": 0.0015,
+          "label": "RIGHT"
+        },
+        "P082_DockBank_Close": {
+          "command": "panel.close",
+          "confidence": "confirmed_screenshot",
+          "press_pivot": "P082_DockBank_Close_PressPivot",
+          "press_depth": 0.0015,
+          "label": "CLOSE"
+        },
+        "P082_Pagination_Previous": {
+          "command": "panel.page.previous",
+          "confidence": "confirmed_screenshot",
+          "press_pivot": "P082_Pagination_Previous_PressPivot",
+          "press_depth": 0.0015,
+          "label": "<"
+        },
+        "P082_Pagination_Next": {
+          "command": "panel.page.next",
+          "confidence": "confirmed_screenshot",
+          "press_pivot": "P082_Pagination_Next_PressPivot",
+          "press_depth": 0.0015,
+          "label": ">"
+        },
+        "P082_Cornering_Previous": {
+          "command": "cornering.mode.previous",
+          "confidence": "confirmed_screenshot",
+          "press_pivot": "P082_Cornering_Previous_PressPivot",
+          "press_depth": 0.0015,
+          "label": "<"
+        },
+        "P082_Cornering_Next": {
+          "command": "cornering.mode.next",
+          "confidence": "confirmed_screenshot",
+          "press_pivot": "P082_Cornering_Next_PressPivot",
+          "press_depth": 0.0015,
+          "label": ">"
+        },
+        "P082_TrafficRouting_Previous": {
+          "command": "traffic.routing.previous",
+          "confidence": "confirmed_screenshot",
+          "press_pivot": "P082_TrafficRouting_Previous_PressPivot",
+          "press_depth": 0.0015,
+          "label": "<"
+        },
+        "P082_TrafficRouting_Next": {
+          "command": "traffic.routing.next",
+          "confidence": "confirmed_screenshot",
+          "press_pivot": "P082_TrafficRouting_Next_PressPivot",
+          "press_depth": 0.0015,
+          "label": ">"
+        },
+        "P082_SeedEntry_Key_1": {
+          "command": "seed.digit.1",
+          "confidence": "proposed_or_unverified_host",
+          "press_pivot": "P082_SeedEntry_Key_1_PressPivot",
+          "press_depth": 0.0015,
+          "label": "1"
+        },
+        "P082_SeedEntry_Key_2": {
+          "command": "seed.digit.2",
+          "confidence": "proposed_or_unverified_host",
+          "press_pivot": "P082_SeedEntry_Key_2_PressPivot",
+          "press_depth": 0.0015,
+          "label": "2"
+        },
+        "P082_SeedEntry_Key_3": {
+          "command": "seed.digit.3",
+          "confidence": "proposed_or_unverified_host",
+          "press_pivot": "P082_SeedEntry_Key_3_PressPivot",
+          "press_depth": 0.0015,
+          "label": "3"
+        },
+        "P082_SeedEntry_Key_4": {
+          "command": "seed.digit.4",
+          "confidence": "proposed_or_unverified_host",
+          "press_pivot": "P082_SeedEntry_Key_4_PressPivot",
+          "press_depth": 0.0015,
+          "label": "4"
+        },
+        "P082_SeedEntry_Key_5": {
+          "command": "seed.digit.5",
+          "confidence": "proposed_or_unverified_host",
+          "press_pivot": "P082_SeedEntry_Key_5_PressPivot",
+          "press_depth": 0.0015,
+          "label": "5"
+        },
+        "P082_SeedEntry_Key_6": {
+          "command": "seed.digit.6",
+          "confidence": "proposed_or_unverified_host",
+          "press_pivot": "P082_SeedEntry_Key_6_PressPivot",
+          "press_depth": 0.0015,
+          "label": "6"
+        },
+        "P082_SeedEntry_Key_7": {
+          "command": "seed.digit.7",
+          "confidence": "proposed_or_unverified_host",
+          "press_pivot": "P082_SeedEntry_Key_7_PressPivot",
+          "press_depth": 0.0015,
+          "label": "7"
+        },
+        "P082_SeedEntry_Key_8": {
+          "command": "seed.digit.8",
+          "confidence": "proposed_or_unverified_host",
+          "press_pivot": "P082_SeedEntry_Key_8_PressPivot",
+          "press_depth": 0.0015,
+          "label": "8"
+        },
+        "P082_SeedEntry_Key_9": {
+          "command": "seed.digit.9",
+          "confidence": "proposed_or_unverified_host",
+          "press_pivot": "P082_SeedEntry_Key_9_PressPivot",
+          "press_depth": 0.0015,
+          "label": "9"
+        },
+        "P082_SeedEntry_Key_0": {
+          "command": "seed.digit.0",
+          "confidence": "proposed_or_unverified_host",
+          "press_pivot": "P082_SeedEntry_Key_0_PressPivot",
+          "press_depth": 0.0015,
+          "label": "0"
+        },
+        "P082_SeedEntry_Key_CLEAR": {
+          "command": "seed.clear",
+          "confidence": "proposed_or_unverified_host",
+          "press_pivot": "P082_SeedEntry_Key_CLEAR_PressPivot",
+          "press_depth": 0.0015,
+          "label": "CLEAR"
+        },
+        "P082_SeedEntry_Key_DEL": {
+          "command": "seed.del",
+          "confidence": "proposed_or_unverified_host",
+          "press_pivot": "P082_SeedEntry_Key_DEL_PressPivot",
+          "press_depth": 0.0015,
+          "label": "DEL"
+        },
+        "P082_SeedEntry_Key_OK": {
+          "command": "seed.ok",
+          "confidence": "proposed_or_unverified_host",
+          "press_pivot": "P082_SeedEntry_Key_OK_PressPivot",
+          "press_depth": 0.0015,
+          "label": "OK"
+        },
+        "P082_ViewControls_Top": {
+          "command": "camera.top",
+          "confidence": "proposed_or_unverified_host",
+          "press_pivot": "P082_ViewControls_Top_PressPivot",
+          "press_depth": 0.0015,
+          "label": "TOP"
+        },
+        "P082_ViewControls_Orbit": {
+          "command": "camera.orbit",
+          "confidence": "proposed_or_unverified_host",
+          "press_pivot": "P082_ViewControls_Orbit_PressPivot",
+          "press_depth": 0.0015,
+          "label": "ORBIT"
+        },
+        "P082_ViewControls_Chase": {
+          "command": "camera.chase",
+          "confidence": "proposed_or_unverified_host",
+          "press_pivot": "P082_ViewControls_Chase_PressPivot",
+          "press_depth": 0.0015,
+          "label": "CHASE"
+        },
+        "P082_ViewControls_Free": {
+          "command": "camera.free",
+          "confidence": "proposed_or_unverified_host",
+          "press_pivot": "P082_ViewControls_Free_PressPivot",
+          "press_depth": 0.0015,
+          "label": "FREE"
+        },
+        "P082_ViewControls_Frame": {
+          "command": "camera.frame",
+          "confidence": "proposed_or_unverified_host",
+          "press_pivot": "P082_ViewControls_Frame_PressPivot",
+          "press_depth": 0.0015,
+          "label": "FRAME"
+        },
+        "P082_ViewControls_Projection": {
+          "command": "camera.projection.toggle",
+          "confidence": "proposed_or_unverified_host",
+          "press_pivot": "P082_ViewControls_Projection_PressPivot",
+          "press_depth": 0.0015,
+          "label": "PROJECTION"
+        },
+        "P082_ViewControls_Close": {
+          "command": "view.close",
+          "confidence": "proposed_or_unverified_host",
+          "press_pivot": "P082_ViewControls_Close_PressPivot",
+          "press_depth": 0.0015,
+          "label": "CLOSE"
+        }
+      }
+    },
+    "touch": {
+      "minimumCssPx": 44,
+      "edgeCssPx": 18,
+      "swipeCssPx": 48,
+      "axisRatio": 1.5
+    },
+    "bank_policy": "Utility compact; utility/dock/pagination primary and layered; all stowed map/cinema; serialize with base clips",
+    "extension_policy": "Host explicitly supplies supports(id) and dispatch(id). panel.close handled locally. Optional standalone panels not automatically mounted."
+  },
+  "parity": {
+    "version": "K5.12",
+    "pages": {
+      "World": [
+        {
+          "title": "Generate world",
+          "controls": [
+            {
+              "id": "world.generate",
+              "label": "Generate preview",
+              "kind": "action",
+              "caption": "READY"
+            },
+            {
+              "id": "world.original",
+              "label": "Original test pad",
+              "kind": "action",
+              "caption": "READY"
+            }
+          ]
+        },
+        {
+          "title": "Generate and drive",
+          "controls": [
+            {
+              "id": "world.generateManual",
+              "label": "Generate manual",
+              "kind": "action",
+              "caption": "READY"
+            },
+            {
+              "id": "world.generateAuto",
+              "label": "Generate auto",
+              "kind": "action",
+              "caption": "READY"
+            }
+          ]
+        },
+        {
+          "title": "Drive current world",
+          "controls": [
+            {
+              "id": "world.driveCurrent",
+              "label": "Drive current",
+              "kind": "action",
+              "caption": "READY"
+            },
+            {
+              "id": "world.autoCurrent",
+              "label": "Auto current",
+              "kind": "action",
+              "caption": "READY"
+            }
+          ]
+        },
+        {
+          "title": "Exact seed",
+          "optional": "SeedEntry"
+        },
+        {
+          "title": "Test pad and authority",
+          "controls": [
+            {
+              "id": "world.driveTest",
+              "label": "Drive test pad",
+              "kind": "action",
+              "caption": "READY"
+            },
+            {
+              "id": "route.manual",
+              "label": "Manual takeover",
+              "kind": "action",
+              "caption": "READY"
+            }
+          ]
+        }
+      ],
+      "Route": [
+        {
+          "title": "Destination and laps",
+          "controls": [
+            {
+              "id": "route.destination",
+              "label": "Destination",
+              "kind": "selector",
+              "caption": "READY"
+            },
+            {
+              "id": "route.laps",
+              "label": "Circuit laps",
+              "kind": "selector",
+              "caption": "READY"
+            }
+          ]
+        },
+        {
+          "title": "Route operations",
+          "controls": [
+            {
+              "id": "route.replan",
+              "label": "Replan stopped",
+              "kind": "action",
+              "caption": "READY"
+            },
+            {
+              "id": "world.autoCurrent",
+              "label": "Auto current",
+              "kind": "action",
+              "caption": "READY"
+            }
+          ]
+        },
+        {
+          "title": "Corner protection",
+          "optional": "Cornering"
+        },
+        {
+          "title": "Route information",
+          "optional": "RouteInformation"
+        }
+      ],
+      "Terrain": [
+        {
+          "title": "Exact seed",
+          "optional": "SeedEntry"
+        }
+      ],
+      "Traffic": [
+        {
+          "title": "Signals and routing",
+          "controls": [
+            {
+              "id": "traffic.signals",
+              "label": "Signal policy",
+              "kind": "selector",
+              "caption": "READY"
+            },
+            {
+              "id": "traffic.routing",
+              "label": "Traffic routing",
+              "kind": "selector",
+              "caption": "READY"
+            }
+          ]
+        },
+        {
+          "title": "Traffic routing",
+          "optional": "TrafficRouting"
+        }
+      ],
+      "Visuals": [
+        {
+          "title": "Lighting settings",
+          "controls": [
+            {
+              "id": "visual.worldLighting",
+              "label": "World lighting",
+              "kind": "selector",
+              "caption": "READY"
+            },
+            {
+              "id": "visual.uiLighting",
+              "label": "3D UI lighting",
+              "kind": "selector",
+              "caption": "READY"
+            }
+          ]
+        },
+        {
+          "title": "Camera settings",
+          "optional": "ViewControls"
+        },
+        {
+          "title": "Directional shadows",
+          "controls": [
+            {
+              "id": "visual.shadows",
+              "label": "Shadows",
+              "kind": "selector",
+              "caption": "READY"
+            },
+            {
+              "id": "visual.uiLighting",
+              "label": "3D UI lighting",
+              "kind": "selector",
+              "caption": "READY"
+            }
+          ]
+        },
+        {
+          "title": "Atmosphere",
+          "controls": [
+            {
+              "id": "environment.dynamic",
+              "label": "World atmosphere",
+              "kind": "selector",
+              "caption": "READY"
+            },
+            {
+              "id": "environment.weather",
+              "label": "Weather",
+              "kind": "selector",
+              "caption": "READY"
+            }
+          ]
+        },
+        {
+          "title": "Solar clock",
+          "controls": [
+            {
+              "id": "environment.hour",
+              "label": "Hour of day",
+              "kind": "selector",
+              "caption": "READY"
+            },
+            {
+              "id": "environment.clock",
+              "label": "Solar clock",
+              "kind": "selector",
+              "caption": "READY"
+            }
+          ]
+        },
+        {
+          "title": "Season and weather",
+          "controls": [
+            {
+              "id": "environment.season",
+              "label": "Season",
+              "kind": "selector",
+              "caption": "READY"
+            },
+            {
+              "id": "environment.weather",
+              "label": "Weather",
+              "kind": "selector",
+              "caption": "READY"
+            }
+          ]
+        }
+      ],
+      "Presets": [
+        {
+          "title": "Experience files",
+          "controls": [
+            {
+              "id": "experience.export",
+              "label": "Export experience",
+              "kind": "action",
+              "caption": "READY"
+            },
+            {
+              "id": "experience.import",
+              "label": "Import experience",
+              "kind": "action",
+              "caption": "READY"
+            }
+          ]
+        },
+        {
+          "title": "Asset catalog files",
+          "controls": [
+            {
+              "id": "catalog.import",
+              "label": "Import asset",
+              "kind": "action",
+              "caption": "READY"
+            },
+            {
+              "id": "catalog.export",
+              "label": "Export catalog",
+              "kind": "action",
+              "caption": "READY"
+            }
+          ]
+        },
+        {
+          "title": "Asset catalog management",
+          "controls": [
+            {
+              "id": "catalog.restore",
+              "label": "Restore catalog",
+              "kind": "action",
+              "caption": "READY"
+            },
+            {
+              "id": "catalog.manage",
+              "label": "Manage catalog",
+              "kind": "action",
+              "caption": "READY"
+            }
+          ]
+        }
+      ]
+    },
+    "optional": {
+      "Portrait": {
+        "Cornering": "World_Portrait_Cornering_P10.glb",
+        "TrafficRouting": "World_Portrait_TrafficRouting_P10.glb",
+        "SeedEntry": "World_Portrait_SeedEntry_P10.glb",
+        "ViewControls": "World_Portrait_ViewControls_P10.glb",
+        "RouteInformation": "World_Portrait_RouteInformation_P10.glb",
+        "ObjectActions": "World_Portrait_ObjectActions_P11.glb",
+        "SnapControls": "World_Portrait_SnapControls_P11.glb",
+        "AlignmentControls": "World_Portrait_AlignmentControls_P11.glb",
+        "TerrainBrushControls": "World_Portrait_TerrainBrushControls_P12.glb",
+        "RoadSplineControls": "World_Portrait_RoadSplineControls_P12.glb",
+        "LibraryMenu": "World_Portrait_LibraryMenu_P13.glb",
+        "AssetCategories": "World_Portrait_AssetCategories_P13.glb",
+        "AssetFilters": "World_Portrait_AssetFilters_P13.glb",
+        "AssetImport": "World_Portrait_AssetImport_P13.glb",
+        "AssetPlacement": "World_Portrait_AssetPlacement_P13.glb",
+        "AssetPreview": "World_Portrait_AssetPreview_P13.glb",
+        "BuildingControls": "World_Portrait_BuildingControls_P13.glb",
+        "VegetationControls": "World_Portrait_VegetationControls_P13.glb"
+      },
+      "Landscape": {
+        "Cornering": "World_Landscape_Cornering_P10.glb",
+        "TrafficRouting": "World_Landscape_TrafficRouting_P10.glb",
+        "SeedEntry": "World_Landscape_SeedEntry_P10.glb",
+        "ViewControls": "World_Landscape_ViewControls_P10.glb",
+        "RouteInformation": "World_Landscape_RouteInformation_P10.glb",
+        "ObjectActions": "World_Landscape_ObjectActions_P11.glb",
+        "SnapControls": "World_Landscape_SnapControls_P11.glb",
+        "AlignmentControls": "World_Landscape_AlignmentControls_P11.glb",
+        "TerrainBrushControls": "World_Landscape_TerrainBrushControls_P12.glb",
+        "RoadSplineControls": "World_Landscape_RoadSplineControls_P12.glb",
+        "LibraryMenu": "World_Landscape_LibraryMenu_P13.glb",
+        "AssetCategories": "World_Landscape_AssetCategories_P13.glb",
+        "AssetFilters": "World_Landscape_AssetFilters_P13.glb",
+        "AssetImport": "World_Landscape_AssetImport_P13.glb",
+        "AssetPlacement": "World_Landscape_AssetPlacement_P13.glb",
+        "AssetPreview": "World_Landscape_AssetPreview_P13.glb",
+        "BuildingControls": "World_Landscape_BuildingControls_P13.glb",
+        "VegetationControls": "World_Landscape_VegetationControls_P13.glb"
+      }
+    },
+    "unsupported": [
+      "route.routing",
+      "traffic.reset",
+      "visual.timeOfDay",
+      "visual.weather",
+      "visual.lighting",
+      "visual.season"
+    ],
+    "note": "World lighting is the existing enum, not the donor continuous lighting slider."
+  },
+  "k513": {
+    "dock_positions": [
+      "Left",
+      "Bottom",
+      "Right"
+    ],
+    "default": "Bottom",
+    "drawer_states": [
+      "Compact",
+      "PrimaryOpen",
+      "SecondaryOpen",
+      "LayeredOpen"
+    ],
+    "clock": "host seconds",
+    "viewport": "largest unoccluded authored aperture rectangle; native projection bias and scale"
+  },
+  "spatial": {
+    "pages": [
+      {
+        "title": "ObjectActions",
+        "optional": "ObjectActions"
+      },
+      {
+        "title": "SnapControls",
+        "optional": "SnapControls"
+      },
+      {
+        "title": "AlignmentControls",
+        "optional": "AlignmentControls"
+      }
+    ],
+    "actions": {
+      "Portrait": {
+        "P11_SpatialTools_SELECT": {
+          "command": "spatial.tool.select",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P11_SpatialTools_SELECT_PressPivot",
+          "press_depth": 0.0015,
+          "label": "SELECT",
+          "sources": [
+            "World_Portrait_Master_P06.glb"
+          ]
+        },
+        "P11_SpatialTools_MOVE": {
+          "command": "spatial.tool.translate",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P11_SpatialTools_MOVE_PressPivot",
+          "press_depth": 0.0015,
+          "label": "MOVE",
+          "sources": [
+            "World_Portrait_Master_P06.glb"
+          ]
+        },
+        "P11_SpatialTools_ROTATE": {
+          "command": "spatial.tool.rotate",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P11_SpatialTools_ROTATE_PressPivot",
+          "press_depth": 0.0015,
+          "label": "ROTATE",
+          "sources": [
+            "World_Portrait_Master_P06.glb"
+          ]
+        },
+        "P11_SpatialTools_SCALE": {
+          "command": "spatial.tool.scale",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P11_SpatialTools_SCALE_PressPivot",
+          "press_depth": 0.0015,
+          "label": "SCALE",
+          "sources": [
+            "World_Portrait_Master_P06.glb"
+          ]
+        },
+        "P11_SpatialTools_PLACE": {
+          "command": "spatial.tool.place",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P11_SpatialTools_PLACE_PressPivot",
+          "press_depth": 0.0015,
+          "label": "PLACE",
+          "sources": [
+            "World_Portrait_Master_P06.glb"
+          ]
+        },
+        "P11_SpatialTools_INSPECT": {
+          "command": "spatial.tool.inspect",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P11_SpatialTools_INSPECT_PressPivot",
+          "press_depth": 0.0015,
+          "label": "INSPECT",
+          "sources": [
+            "World_Portrait_Master_P06.glb"
+          ]
+        },
+        "P11_SnapControls_GRID": {
+          "command": "spatial.snap.grid.toggle",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P11_SnapControls_GRID_PressPivot",
+          "press_depth": 0.0015,
+          "label": "GRID",
+          "sources": [
+            "World_Portrait_SnapControls_P11.glb"
+          ]
+        },
+        "P11_SnapControls_ANGLE": {
+          "command": "spatial.snap.angle.toggle",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P11_SnapControls_ANGLE_PressPivot",
+          "press_depth": 0.0015,
+          "label": "ANGLE",
+          "sources": [
+            "World_Portrait_SnapControls_P11.glb"
+          ]
+        },
+        "P11_SnapControls_SURFACE": {
+          "command": "spatial.snap.surface.toggle",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P11_SnapControls_SURFACE_PressPivot",
+          "press_depth": 0.0015,
+          "label": "SURFACE",
+          "sources": [
+            "World_Portrait_SnapControls_P11.glb"
+          ]
+        },
+        "P11_SnapControls_LOCAL": {
+          "command": "spatial.space.local",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P11_SnapControls_LOCAL_PressPivot",
+          "press_depth": 0.0015,
+          "label": "LOCAL",
+          "sources": [
+            "World_Portrait_SnapControls_P11.glb"
+          ]
+        },
+        "P11_SnapControls_WORLD": {
+          "command": "spatial.space.world",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P11_SnapControls_WORLD_PressPivot",
+          "press_depth": 0.0015,
+          "label": "WORLD",
+          "sources": [
+            "World_Portrait_SnapControls_P11.glb"
+          ]
+        },
+        "P11_SnapControls_STEP": {
+          "command": "spatial.snap.step.edit",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P11_SnapControls_STEP_PressPivot",
+          "press_depth": 0.0015,
+          "label": "STEP",
+          "sources": [
+            "World_Portrait_SnapControls_P11.glb"
+          ]
+        },
+        "P11_ObjectActions_DUPLICATE": {
+          "command": "spatial.object.duplicate",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P11_ObjectActions_DUPLICATE_PressPivot",
+          "press_depth": 0.0015,
+          "label": "DUPLICATE",
+          "sources": [
+            "World_Portrait_ObjectActions_P11.glb"
+          ]
+        },
+        "P11_ObjectActions_DELETE": {
+          "command": "spatial.object.delete",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P11_ObjectActions_DELETE_PressPivot",
+          "press_depth": 0.0015,
+          "label": "DELETE",
+          "sources": [
+            "World_Portrait_ObjectActions_P11.glb"
+          ]
+        },
+        "P11_ObjectActions_FRAME": {
+          "command": "spatial.object.frame",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P11_ObjectActions_FRAME_PressPivot",
+          "press_depth": 0.0015,
+          "label": "FRAME",
+          "sources": [
+            "World_Portrait_ObjectActions_P11.glb"
+          ]
+        },
+        "P11_ObjectActions_UNDO": {
+          "command": "spatial.history.undo",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P11_ObjectActions_UNDO_PressPivot",
+          "press_depth": 0.0015,
+          "label": "UNDO",
+          "sources": [
+            "World_Portrait_ObjectActions_P11.glb"
+          ]
+        },
+        "P11_ObjectActions_REDO": {
+          "command": "spatial.history.redo",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P11_ObjectActions_REDO_PressPivot",
+          "press_depth": 0.0015,
+          "label": "REDO",
+          "sources": [
+            "World_Portrait_ObjectActions_P11.glb"
+          ]
+        },
+        "P11_ObjectActions_CLOSE": {
+          "command": "spatial.panel.close",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P11_ObjectActions_CLOSE_PressPivot",
+          "press_depth": 0.0015,
+          "label": "CLOSE",
+          "sources": [
+            "World_Portrait_ObjectActions_P11.glb"
+          ]
+        },
+        "P11_AlignmentControls_X": {
+          "command": "spatial.align.x",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P11_AlignmentControls_X_PressPivot",
+          "press_depth": 0.0015,
+          "label": "X",
+          "sources": [
+            "World_Portrait_AlignmentControls_P11.glb"
+          ]
+        },
+        "P11_AlignmentControls_Y": {
+          "command": "spatial.align.y",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P11_AlignmentControls_Y_PressPivot",
+          "press_depth": 0.0015,
+          "label": "Y",
+          "sources": [
+            "World_Portrait_AlignmentControls_P11.glb"
+          ]
+        },
+        "P11_AlignmentControls_Z": {
+          "command": "spatial.align.z",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P11_AlignmentControls_Z_PressPivot",
+          "press_depth": 0.0015,
+          "label": "Z",
+          "sources": [
+            "World_Portrait_AlignmentControls_P11.glb"
+          ]
+        },
+        "P11_AlignmentControls_CENTER": {
+          "command": "spatial.pivot.center",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P11_AlignmentControls_CENTER_PressPivot",
+          "press_depth": 0.0015,
+          "label": "CENTER",
+          "sources": [
+            "World_Portrait_AlignmentControls_P11.glb"
+          ]
+        },
+        "P11_AlignmentControls_GROUND": {
+          "command": "spatial.align.ground",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P11_AlignmentControls_GROUND_PressPivot",
+          "press_depth": 0.0015,
+          "label": "GROUND",
+          "sources": [
+            "World_Portrait_AlignmentControls_P11.glb"
+          ]
+        },
+        "P11_AlignmentControls_RESET": {
+          "command": "spatial.transform.reset",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P11_AlignmentControls_RESET_PressPivot",
+          "press_depth": 0.0015,
+          "label": "RESET",
+          "sources": [
+            "World_Portrait_AlignmentControls_P11.glb"
+          ]
+        },
+        "P11_TransformInspector_POSITION": {
+          "command": "spatial.inspector.position",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P11_TransformInspector_POSITION_PressPivot",
+          "press_depth": 0.0015,
+          "label": "POSITION",
+          "sources": [
+            "World_Portrait_TransformInspector_P11.glb"
+          ]
+        },
+        "P11_TransformInspector_ROTATION": {
+          "command": "spatial.inspector.rotation",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P11_TransformInspector_ROTATION_PressPivot",
+          "press_depth": 0.0015,
+          "label": "ROTATION",
+          "sources": [
+            "World_Portrait_TransformInspector_P11.glb"
+          ]
+        },
+        "P11_TransformInspector_SCALE": {
+          "command": "spatial.inspector.scale",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P11_TransformInspector_SCALE_PressPivot",
+          "press_depth": 0.0015,
+          "label": "SCALE",
+          "sources": [
+            "World_Portrait_TransformInspector_P11.glb"
+          ]
+        }
+      },
+      "Landscape": {
+        "P11_SpatialTools_SELECT": {
+          "command": "spatial.tool.select",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P11_SpatialTools_SELECT_PressPivot",
+          "press_depth": 0.0015,
+          "label": "SELECT",
+          "sources": [
+            "World_Landscape_Master_P06.glb"
+          ]
+        },
+        "P11_SpatialTools_MOVE": {
+          "command": "spatial.tool.translate",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P11_SpatialTools_MOVE_PressPivot",
+          "press_depth": 0.0015,
+          "label": "MOVE",
+          "sources": [
+            "World_Landscape_Master_P06.glb"
+          ]
+        },
+        "P11_SpatialTools_ROTATE": {
+          "command": "spatial.tool.rotate",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P11_SpatialTools_ROTATE_PressPivot",
+          "press_depth": 0.0015,
+          "label": "ROTATE",
+          "sources": [
+            "World_Landscape_Master_P06.glb"
+          ]
+        },
+        "P11_SpatialTools_SCALE": {
+          "command": "spatial.tool.scale",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P11_SpatialTools_SCALE_PressPivot",
+          "press_depth": 0.0015,
+          "label": "SCALE",
+          "sources": [
+            "World_Landscape_Master_P06.glb"
+          ]
+        },
+        "P11_SpatialTools_PLACE": {
+          "command": "spatial.tool.place",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P11_SpatialTools_PLACE_PressPivot",
+          "press_depth": 0.0015,
+          "label": "PLACE",
+          "sources": [
+            "World_Landscape_Master_P06.glb"
+          ]
+        },
+        "P11_SpatialTools_INSPECT": {
+          "command": "spatial.tool.inspect",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P11_SpatialTools_INSPECT_PressPivot",
+          "press_depth": 0.0015,
+          "label": "INSPECT",
+          "sources": [
+            "World_Landscape_Master_P06.glb"
+          ]
+        },
+        "P11_SnapControls_GRID": {
+          "command": "spatial.snap.grid.toggle",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P11_SnapControls_GRID_PressPivot",
+          "press_depth": 0.0015,
+          "label": "GRID",
+          "sources": [
+            "World_Landscape_SnapControls_P11.glb"
+          ]
+        },
+        "P11_SnapControls_ANGLE": {
+          "command": "spatial.snap.angle.toggle",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P11_SnapControls_ANGLE_PressPivot",
+          "press_depth": 0.0015,
+          "label": "ANGLE",
+          "sources": [
+            "World_Landscape_SnapControls_P11.glb"
+          ]
+        },
+        "P11_SnapControls_SURFACE": {
+          "command": "spatial.snap.surface.toggle",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P11_SnapControls_SURFACE_PressPivot",
+          "press_depth": 0.0015,
+          "label": "SURFACE",
+          "sources": [
+            "World_Landscape_SnapControls_P11.glb"
+          ]
+        },
+        "P11_SnapControls_LOCAL": {
+          "command": "spatial.space.local",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P11_SnapControls_LOCAL_PressPivot",
+          "press_depth": 0.0015,
+          "label": "LOCAL",
+          "sources": [
+            "World_Landscape_SnapControls_P11.glb"
+          ]
+        },
+        "P11_SnapControls_WORLD": {
+          "command": "spatial.space.world",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P11_SnapControls_WORLD_PressPivot",
+          "press_depth": 0.0015,
+          "label": "WORLD",
+          "sources": [
+            "World_Landscape_SnapControls_P11.glb"
+          ]
+        },
+        "P11_SnapControls_STEP": {
+          "command": "spatial.snap.step.edit",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P11_SnapControls_STEP_PressPivot",
+          "press_depth": 0.0015,
+          "label": "STEP",
+          "sources": [
+            "World_Landscape_SnapControls_P11.glb"
+          ]
+        },
+        "P11_ObjectActions_DUPLICATE": {
+          "command": "spatial.object.duplicate",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P11_ObjectActions_DUPLICATE_PressPivot",
+          "press_depth": 0.0015,
+          "label": "DUPLICATE",
+          "sources": [
+            "World_Landscape_ObjectActions_P11.glb"
+          ]
+        },
+        "P11_ObjectActions_DELETE": {
+          "command": "spatial.object.delete",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P11_ObjectActions_DELETE_PressPivot",
+          "press_depth": 0.0015,
+          "label": "DELETE",
+          "sources": [
+            "World_Landscape_ObjectActions_P11.glb"
+          ]
+        },
+        "P11_ObjectActions_FRAME": {
+          "command": "spatial.object.frame",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P11_ObjectActions_FRAME_PressPivot",
+          "press_depth": 0.0015,
+          "label": "FRAME",
+          "sources": [
+            "World_Landscape_ObjectActions_P11.glb"
+          ]
+        },
+        "P11_ObjectActions_UNDO": {
+          "command": "spatial.history.undo",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P11_ObjectActions_UNDO_PressPivot",
+          "press_depth": 0.0015,
+          "label": "UNDO",
+          "sources": [
+            "World_Landscape_ObjectActions_P11.glb"
+          ]
+        },
+        "P11_ObjectActions_REDO": {
+          "command": "spatial.history.redo",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P11_ObjectActions_REDO_PressPivot",
+          "press_depth": 0.0015,
+          "label": "REDO",
+          "sources": [
+            "World_Landscape_ObjectActions_P11.glb"
+          ]
+        },
+        "P11_ObjectActions_CLOSE": {
+          "command": "spatial.panel.close",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P11_ObjectActions_CLOSE_PressPivot",
+          "press_depth": 0.0015,
+          "label": "CLOSE",
+          "sources": [
+            "World_Landscape_ObjectActions_P11.glb"
+          ]
+        },
+        "P11_AlignmentControls_X": {
+          "command": "spatial.align.x",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P11_AlignmentControls_X_PressPivot",
+          "press_depth": 0.0015,
+          "label": "X",
+          "sources": [
+            "World_Landscape_AlignmentControls_P11.glb"
+          ]
+        },
+        "P11_AlignmentControls_Y": {
+          "command": "spatial.align.y",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P11_AlignmentControls_Y_PressPivot",
+          "press_depth": 0.0015,
+          "label": "Y",
+          "sources": [
+            "World_Landscape_AlignmentControls_P11.glb"
+          ]
+        },
+        "P11_AlignmentControls_Z": {
+          "command": "spatial.align.z",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P11_AlignmentControls_Z_PressPivot",
+          "press_depth": 0.0015,
+          "label": "Z",
+          "sources": [
+            "World_Landscape_AlignmentControls_P11.glb"
+          ]
+        },
+        "P11_AlignmentControls_CENTER": {
+          "command": "spatial.pivot.center",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P11_AlignmentControls_CENTER_PressPivot",
+          "press_depth": 0.0015,
+          "label": "CENTER",
+          "sources": [
+            "World_Landscape_AlignmentControls_P11.glb"
+          ]
+        },
+        "P11_AlignmentControls_GROUND": {
+          "command": "spatial.align.ground",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P11_AlignmentControls_GROUND_PressPivot",
+          "press_depth": 0.0015,
+          "label": "GROUND",
+          "sources": [
+            "World_Landscape_AlignmentControls_P11.glb"
+          ]
+        },
+        "P11_AlignmentControls_RESET": {
+          "command": "spatial.transform.reset",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P11_AlignmentControls_RESET_PressPivot",
+          "press_depth": 0.0015,
+          "label": "RESET",
+          "sources": [
+            "World_Landscape_AlignmentControls_P11.glb"
+          ]
+        },
+        "P11_TransformInspector_POSITION": {
+          "command": "spatial.inspector.position",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P11_TransformInspector_POSITION_PressPivot",
+          "press_depth": 0.0015,
+          "label": "POSITION",
+          "sources": [
+            "World_Landscape_TransformInspector_P11.glb"
+          ]
+        },
+        "P11_TransformInspector_ROTATION": {
+          "command": "spatial.inspector.rotation",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P11_TransformInspector_ROTATION_PressPivot",
+          "press_depth": 0.0015,
+          "label": "ROTATION",
+          "sources": [
+            "World_Landscape_TransformInspector_P11.glb"
+          ]
+        },
+        "P11_TransformInspector_SCALE": {
+          "command": "spatial.inspector.scale",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P11_TransformInspector_SCALE_PressPivot",
+          "press_depth": 0.0015,
+          "label": "SCALE",
+          "sources": [
+            "World_Landscape_TransformInspector_P11.glb"
+          ]
+        }
+      }
+    }
+  },
+  "generation": {
+    "version": "K5.15",
+    "region_size_m": 32,
+    "default_mode": "Hybrid",
+    "pages": [
+      {
+        "title": "Authoring mode",
+        "controls": [
+          {
+            "id": "generation.mode",
+            "label": "Authoring mode",
+            "kind": "selector",
+            "caption": "READY"
+          },
+          {
+            "id": "generation.stage",
+            "label": "Stage world",
+            "kind": "action",
+            "caption": "READY"
+          }
+        ]
+      },
+      {
+        "title": "Generation review",
+        "controls": [
+          {
+            "id": "generation.commit",
+            "label": "Commit staged",
+            "kind": "action",
+            "caption": "READY"
+          },
+          {
+            "id": "generation.cancel",
+            "label": "Cancel staged",
+            "kind": "action",
+            "caption": "READY"
+          }
+        ]
+      },
+      {
+        "title": "Region protection",
+        "controls": [
+          {
+            "id": "generation.region",
+            "label": "Building region",
+            "kind": "selector",
+            "caption": "READY"
+          },
+          {
+            "id": "generation.protection",
+            "label": "Protection",
+            "kind": "selector",
+            "caption": "READY"
+          }
+        ]
+      },
+      {
+        "title": "Regional generation",
+        "controls": [
+          {
+            "id": "generation.stageRegion",
+            "label": "Stage buildings",
+            "kind": "action",
+            "caption": "READY"
+          },
+          {
+            "id": "generation.commit",
+            "label": "Commit staged",
+            "kind": "action",
+            "caption": "READY"
+          }
+        ]
+      }
+    ]
+  },
+  "terrain": {
+    "actions": {
+      "Portrait": {
+        "P12_TerrainBrushControls_RAISE": {
+          "command": "terrain.brush.raise",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P12_TerrainBrushControls_RAISE_PressPivot",
+          "press_depth": 0.0015,
+          "label": "RAISE",
+          "sources": [
+            "World_Portrait_TerrainBrushControls_P12.glb"
+          ]
+        },
+        "P12_TerrainBrushControls_LOWER": {
+          "command": "terrain.brush.lower",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P12_TerrainBrushControls_LOWER_PressPivot",
+          "press_depth": 0.0015,
+          "label": "LOWER",
+          "sources": [
+            "World_Portrait_TerrainBrushControls_P12.glb"
+          ]
+        },
+        "P12_TerrainBrushControls_SMOOTH": {
+          "command": "terrain.brush.smooth",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P12_TerrainBrushControls_SMOOTH_PressPivot",
+          "press_depth": 0.0015,
+          "label": "SMOOTH",
+          "sources": [
+            "World_Portrait_TerrainBrushControls_P12.glb"
+          ]
+        },
+        "P12_TerrainBrushControls_FLATTEN": {
+          "command": "terrain.brush.flatten",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P12_TerrainBrushControls_FLATTEN_PressPivot",
+          "press_depth": 0.0015,
+          "label": "FLATTEN",
+          "sources": [
+            "World_Portrait_TerrainBrushControls_P12.glb"
+          ]
+        },
+        "P12_TerrainBrushControls_RADIUS": {
+          "command": "terrain.brush.radius.edit",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P12_TerrainBrushControls_RADIUS_PressPivot",
+          "press_depth": 0.0015,
+          "label": "RADIUS",
+          "sources": [
+            "World_Portrait_TerrainBrushControls_P12.glb"
+          ]
+        },
+        "P12_TerrainBrushControls_STRENGTH": {
+          "command": "terrain.brush.strength.edit",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P12_TerrainBrushControls_STRENGTH_PressPivot",
+          "press_depth": 0.0015,
+          "label": "STRENGTH",
+          "sources": [
+            "World_Portrait_TerrainBrushControls_P12.glb"
+          ]
+        }
+      },
+      "Landscape": {
+        "P12_TerrainBrushControls_RAISE": {
+          "command": "terrain.brush.raise",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P12_TerrainBrushControls_RAISE_PressPivot",
+          "press_depth": 0.0015,
+          "label": "RAISE",
+          "sources": [
+            "World_Landscape_TerrainBrushControls_P12.glb"
+          ]
+        },
+        "P12_TerrainBrushControls_LOWER": {
+          "command": "terrain.brush.lower",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P12_TerrainBrushControls_LOWER_PressPivot",
+          "press_depth": 0.0015,
+          "label": "LOWER",
+          "sources": [
+            "World_Landscape_TerrainBrushControls_P12.glb"
+          ]
+        },
+        "P12_TerrainBrushControls_SMOOTH": {
+          "command": "terrain.brush.smooth",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P12_TerrainBrushControls_SMOOTH_PressPivot",
+          "press_depth": 0.0015,
+          "label": "SMOOTH",
+          "sources": [
+            "World_Landscape_TerrainBrushControls_P12.glb"
+          ]
+        },
+        "P12_TerrainBrushControls_FLATTEN": {
+          "command": "terrain.brush.flatten",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P12_TerrainBrushControls_FLATTEN_PressPivot",
+          "press_depth": 0.0015,
+          "label": "FLATTEN",
+          "sources": [
+            "World_Landscape_TerrainBrushControls_P12.glb"
+          ]
+        },
+        "P12_TerrainBrushControls_RADIUS": {
+          "command": "terrain.brush.radius.edit",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P12_TerrainBrushControls_RADIUS_PressPivot",
+          "press_depth": 0.0015,
+          "label": "RADIUS",
+          "sources": [
+            "World_Landscape_TerrainBrushControls_P12.glb"
+          ]
+        },
+        "P12_TerrainBrushControls_STRENGTH": {
+          "command": "terrain.brush.strength.edit",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P12_TerrainBrushControls_STRENGTH_PressPivot",
+          "press_depth": 0.0015,
+          "label": "STRENGTH",
+          "sources": [
+            "World_Landscape_TerrainBrushControls_P12.glb"
+          ]
+        }
+      }
+    },
+    "pages": [
+      {
+        "title": "Terrain brush",
+        "optional": "TerrainBrushControls"
+      },
+      {
+        "title": "Brush mode and radius",
+        "controls": [
+          {
+            "id": "terrain.sculpt.mode",
+            "label": "Brush mode",
+            "kind": "selector",
+            "caption": "READY"
+          },
+          {
+            "id": "terrain.sculpt.radius",
+            "label": "Radius m",
+            "kind": "selector",
+            "caption": "READY"
+          }
+        ]
+      },
+      {
+        "title": "Brush strength and grade",
+        "controls": [
+          {
+            "id": "terrain.sculpt.strength",
+            "label": "Strength",
+            "kind": "selector",
+            "caption": "READY"
+          },
+          {
+            "id": "terrain.sculpt.grade",
+            "label": "Grade %",
+            "kind": "selector",
+            "caption": "READY"
+          }
+        ]
+      },
+      {
+        "title": "Terrain history",
+        "controls": [
+          {
+            "id": "terrain.sculpt.undo",
+            "label": "Undo terrain",
+            "kind": "action",
+            "caption": "READY"
+          },
+          {
+            "id": "terrain.sculpt.redo",
+            "label": "Redo terrain",
+            "kind": "action",
+            "caption": "READY"
+          }
+        ]
+      }
+    ]
+  },
+  "road": {
+    "pages": [
+      {
+        "title": "Road corridor",
+        "controls": [
+          {
+            "id": "road.edit.segment",
+            "label": "Junction pair",
+            "kind": "selector",
+            "caption": "READY"
+          },
+          {
+            "id": "road.edit.mode",
+            "label": "Road tool",
+            "kind": "selector",
+            "caption": "READY"
+          }
+        ]
+      },
+      {
+        "title": "Spline profile",
+        "controls": [
+          {
+            "id": "road.edit.bow",
+            "label": "Bow metres",
+            "kind": "selector",
+            "caption": "READY"
+          },
+          {
+            "id": "road.edit.width",
+            "label": "Pavement m",
+            "kind": "selector",
+            "caption": "READY"
+          }
+        ]
+      },
+      {
+        "title": "Road spline tools",
+        "optional": "RoadSplineControls"
+      },
+      {
+        "title": "Road transaction",
+        "controls": [
+          {
+            "id": "road.edit.commit",
+            "label": "Commit road",
+            "kind": "action",
+            "caption": "READY"
+          },
+          {
+            "id": "road.edit.cancel",
+            "label": "Cancel draft",
+            "kind": "action",
+            "caption": "READY"
+          }
+        ]
+      },
+      {
+        "title": "Road history",
+        "controls": [
+          {
+            "id": "road.edit.undo",
+            "label": "Undo road",
+            "kind": "action",
+            "caption": "READY"
+          },
+          {
+            "id": "road.edit.redo",
+            "label": "Redo road",
+            "kind": "action",
+            "caption": "READY"
+          }
+        ]
+      }
+    ],
+    "actions": {
+      "Portrait": {
+        "P12_RoadSplineControls_ADD_NODE": {
+          "command": "road.node.add",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P12_RoadSplineControls_ADD_NODE_PressPivot",
+          "press_depth": 0.0015,
+          "label": "ADD NODE",
+          "sources": [
+            "World_Portrait_RoadSplineControls_P12.glb"
+          ]
+        },
+        "P12_RoadSplineControls_MOVE_NODE": {
+          "command": "road.node.move",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P12_RoadSplineControls_MOVE_NODE_PressPivot",
+          "press_depth": 0.0015,
+          "label": "MOVE NODE",
+          "sources": [
+            "World_Portrait_RoadSplineControls_P12.glb"
+          ]
+        },
+        "P12_RoadSplineControls_DELETE_NODE": {
+          "command": "road.node.delete",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P12_RoadSplineControls_DELETE_NODE_PressPivot",
+          "press_depth": 0.0015,
+          "label": "DELETE NODE",
+          "sources": [
+            "World_Portrait_RoadSplineControls_P12.glb"
+          ]
+        },
+        "P12_RoadSplineControls_TANGENT": {
+          "command": "road.tangent.edit",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P12_RoadSplineControls_TANGENT_PressPivot",
+          "press_depth": 0.0015,
+          "label": "TANGENT",
+          "sources": [
+            "World_Portrait_RoadSplineControls_P12.glb"
+          ]
+        },
+        "P12_RoadSplineControls_WIDTH": {
+          "command": "road.width.edit",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P12_RoadSplineControls_WIDTH_PressPivot",
+          "press_depth": 0.0015,
+          "label": "WIDTH",
+          "sources": [
+            "World_Portrait_RoadSplineControls_P12.glb"
+          ]
+        },
+        "P12_RoadSplineControls_SNAP": {
+          "command": "road.snap.toggle",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P12_RoadSplineControls_SNAP_PressPivot",
+          "press_depth": 0.0015,
+          "label": "SNAP",
+          "sources": [
+            "World_Portrait_RoadSplineControls_P12.glb"
+          ]
+        }
+      },
+      "Landscape": {
+        "P12_RoadSplineControls_ADD_NODE": {
+          "command": "road.node.add",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P12_RoadSplineControls_ADD_NODE_PressPivot",
+          "press_depth": 0.0015,
+          "label": "ADD NODE",
+          "sources": [
+            "World_Landscape_RoadSplineControls_P12.glb"
+          ]
+        },
+        "P12_RoadSplineControls_MOVE_NODE": {
+          "command": "road.node.move",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P12_RoadSplineControls_MOVE_NODE_PressPivot",
+          "press_depth": 0.0015,
+          "label": "MOVE NODE",
+          "sources": [
+            "World_Landscape_RoadSplineControls_P12.glb"
+          ]
+        },
+        "P12_RoadSplineControls_DELETE_NODE": {
+          "command": "road.node.delete",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P12_RoadSplineControls_DELETE_NODE_PressPivot",
+          "press_depth": 0.0015,
+          "label": "DELETE NODE",
+          "sources": [
+            "World_Landscape_RoadSplineControls_P12.glb"
+          ]
+        },
+        "P12_RoadSplineControls_TANGENT": {
+          "command": "road.tangent.edit",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P12_RoadSplineControls_TANGENT_PressPivot",
+          "press_depth": 0.0015,
+          "label": "TANGENT",
+          "sources": [
+            "World_Landscape_RoadSplineControls_P12.glb"
+          ]
+        },
+        "P12_RoadSplineControls_WIDTH": {
+          "command": "road.width.edit",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P12_RoadSplineControls_WIDTH_PressPivot",
+          "press_depth": 0.0015,
+          "label": "WIDTH",
+          "sources": [
+            "World_Landscape_RoadSplineControls_P12.glb"
+          ]
+        },
+        "P12_RoadSplineControls_SNAP": {
+          "command": "road.snap.toggle",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P12_RoadSplineControls_SNAP_PressPivot",
+          "press_depth": 0.0015,
+          "label": "SNAP",
+          "sources": [
+            "World_Landscape_RoadSplineControls_P12.glb"
+          ]
+        }
+      }
+    }
+  },
+  "infrastructure": {
+    "pages": [
+      {
+        "title": "Infrastructure type",
+        "controls": [
+          {
+            "id": "infrastructure.segment",
+            "label": "Junction pair",
+            "kind": "selector",
+            "caption": "READY"
+          },
+          {
+            "id": "infrastructure.kind",
+            "label": "Fixture kit",
+            "kind": "selector",
+            "caption": "READY"
+          }
+        ]
+      },
+      {
+        "title": "Infrastructure extent",
+        "controls": [
+          {
+            "id": "infrastructure.side",
+            "label": "Corridor side",
+            "kind": "selector",
+            "caption": "READY"
+          },
+          {
+            "id": "infrastructure.scope",
+            "label": "Scope",
+            "kind": "selector",
+            "caption": "READY"
+          }
+        ]
+      },
+      {
+        "title": "Infrastructure staging",
+        "controls": [
+          {
+            "id": "infrastructure.stage",
+            "label": "Stage fixtures",
+            "kind": "action",
+            "caption": "READY"
+          },
+          {
+            "id": "infrastructure.cancel",
+            "label": "Cancel draft",
+            "kind": "action",
+            "caption": "READY"
+          }
+        ]
+      },
+      {
+        "title": "Infrastructure publication",
+        "controls": [
+          {
+            "id": "infrastructure.commit",
+            "label": "Commit fixtures",
+            "kind": "action",
+            "caption": "READY"
+          },
+          {
+            "id": "infrastructure.undo",
+            "label": "Undo fixtures",
+            "kind": "action",
+            "caption": "READY"
+          }
+        ]
+      },
+      {
+        "title": "Infrastructure history",
+        "controls": [
+          {
+            "id": "infrastructure.undo",
+            "label": "Undo fixtures",
+            "kind": "action",
+            "caption": "READY"
+          },
+          {
+            "id": "infrastructure.redo",
+            "label": "Redo fixtures",
+            "kind": "action",
+            "caption": "READY"
+          }
+        ]
+      }
+    ]
+  },
+  "raisedDeck": {
+    "pages": [
+      {
+        "title": "Raised road deck",
+        "controls": [
+          {
+            "id": "road.edit.segment",
+            "label": "Junction pair",
+            "kind": "selector",
+            "caption": "READY"
+          },
+          {
+            "id": "road.edit.rise",
+            "label": "Deck rise (m)",
+            "kind": "selector",
+            "caption": "READY"
+          }
+        ]
+      },
+      {
+        "title": "Deck transaction",
+        "controls": [
+          {
+            "id": "road.edit.commit",
+            "label": "Commit road",
+            "kind": "action",
+            "caption": "READY"
+          },
+          {
+            "id": "road.edit.cancel",
+            "label": "Cancel draft",
+            "kind": "action",
+            "caption": "READY"
+          }
+        ]
+      },
+      {
+        "title": "Shared road history",
+        "controls": [
+          {
+            "id": "road.edit.undo",
+            "label": "Undo road",
+            "kind": "action",
+            "caption": "READY"
+          },
+          {
+            "id": "road.edit.redo",
+            "label": "Redo road",
+            "kind": "action",
+            "caption": "READY"
+          }
+        ]
+      }
+    ],
+    "scope": "Precision Network; accessible raised corridor only; no underpass"
+  },
+  "surfaceRegistry": {
+    "version": "K5.18C",
+    "pages": [
+      {
+        "title": "Surface inspection",
+        "controls": [
+          {
+            "id": "surface.layer",
+            "label": "Surface layer",
+            "kind": "selector",
+            "caption": "Ground"
+          },
+          {
+            "id": "surface.probe",
+            "label": "Inspect surface",
+            "kind": "action",
+            "caption": "PROBE"
+          }
+        ]
+      }
+    ],
+    "capacity": 64,
+    "groundId": "ground",
+    "deckIdPrefix": "deck:",
+    "status": "Registry and existing raised decks; no new stacked geometry"
+  },
+  "assetAuthoring": {
+    "pages": [
+      {
+        "title": "AssetBrowser",
+        "optional": "AssetBrowser"
+      },
+      {
+        "title": "LibraryMenu",
+        "optional": "LibraryMenu"
+      },
+      {
+        "title": "AssetCategories",
+        "optional": "AssetCategories"
+      },
+      {
+        "title": "AssetFilters",
+        "optional": "AssetFilters"
+      },
+      {
+        "title": "AssetImport",
+        "optional": "AssetImport"
+      },
+      {
+        "title": "AssetPlacement",
+        "optional": "AssetPlacement"
+      },
+      {
+        "title": "AssetPreview",
+        "optional": "AssetPreview"
+      },
+      {
+        "title": "BuildingControls",
+        "optional": "BuildingControls"
+      },
+      {
+        "title": "VegetationControls",
+        "optional": "VegetationControls"
+      },
+      {
+        "title": "Catalog selection",
+        "controls": [
+          {
+            "id": "asset.choice",
+            "label": "Asset",
+            "kind": "selector",
+            "caption": "READY"
+          },
+          {
+            "id": "asset.mode",
+            "label": "Tool",
+            "kind": "selector",
+            "caption": "READY"
+          }
+        ]
+      },
+      {
+        "title": "Placement coordinates",
+        "controls": [
+          {
+            "id": "asset.x",
+            "label": "X metres",
+            "kind": "selector",
+            "caption": "READY"
+          },
+          {
+            "id": "asset.z",
+            "label": "Z metres",
+            "kind": "selector",
+            "caption": "READY"
+          }
+        ]
+      },
+      {
+        "title": "Placement transform",
+        "controls": [
+          {
+            "id": "asset.rotation",
+            "label": "Rotation",
+            "kind": "selector",
+            "caption": "READY"
+          },
+          {
+            "id": "asset.scale",
+            "label": "Scale",
+            "kind": "selector",
+            "caption": "READY"
+          }
+        ]
+      },
+      {
+        "title": "Placement transaction",
+        "controls": [
+          {
+            "id": "asset.stage",
+            "label": "Stage asset",
+            "kind": "action",
+            "caption": "READY"
+          },
+          {
+            "id": "asset.commit",
+            "label": "Commit asset",
+            "kind": "action",
+            "caption": "READY"
+          }
+        ]
+      },
+      {
+        "title": "District and biome",
+        "controls": [
+          {
+            "id": "asset.district",
+            "label": "District",
+            "kind": "selector",
+            "caption": "READY"
+          },
+          {
+            "id": "asset.biome",
+            "label": "Biome",
+            "kind": "selector",
+            "caption": "READY"
+          }
+        ]
+      },
+      {
+        "title": "Distribution",
+        "controls": [
+          {
+            "id": "asset.density",
+            "label": "Candidates",
+            "kind": "selector",
+            "caption": "READY"
+          },
+          {
+            "id": "asset.radius",
+            "label": "Radius",
+            "kind": "selector",
+            "caption": "READY"
+          }
+        ]
+      },
+      {
+        "title": "Generation scope",
+        "controls": [
+          {
+            "id": "asset.seed",
+            "label": "Seed",
+            "kind": "selector",
+            "caption": "READY"
+          },
+          {
+            "id": "asset.stageDistrict",
+            "label": "Stage district",
+            "kind": "action",
+            "caption": "READY"
+          }
+        ]
+      },
+      {
+        "title": "Biome generation",
+        "controls": [
+          {
+            "id": "asset.stageBiome",
+            "label": "Stage biome",
+            "kind": "action",
+            "caption": "READY"
+          },
+          {
+            "id": "asset.cancel",
+            "label": "Cancel",
+            "kind": "action",
+            "caption": "READY"
+          }
+        ]
+      },
+      {
+        "title": "Authoring history",
+        "controls": [
+          {
+            "id": "asset.undo",
+            "label": "Undo",
+            "kind": "action",
+            "caption": "READY"
+          },
+          {
+            "id": "asset.redo",
+            "label": "Redo",
+            "kind": "action",
+            "caption": "READY"
+          }
+        ]
+      }
+    ],
+    "actions": {
+      "Portrait": {
+        "P13_AssetBrowser_Card1": {
+          "command": "asset.browser.select",
+          "confidence": "proposed_host_binding",
+          "slot": 0,
+          "label": "SLOT 1",
+          "press_pivot": null,
+          "press_depth": 0,
+          "sources": [
+            "World_Portrait_Master_P06.glb"
+          ]
+        },
+        "P13_AssetBrowser_Card2": {
+          "command": "asset.browser.select",
+          "confidence": "proposed_host_binding",
+          "slot": 1,
+          "label": "SLOT 2",
+          "press_pivot": null,
+          "press_depth": 0,
+          "sources": [
+            "World_Portrait_Master_P06.glb"
+          ]
+        },
+        "P13_AssetBrowser_Previous": {
+          "command": "asset.browser.previous",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetBrowser_Previous_PressPivot",
+          "press_depth": 0.0015,
+          "label": "PREV",
+          "sources": [
+            "World_Portrait_Master_P06.glb"
+          ]
+        },
+        "P13_AssetBrowser_Library": {
+          "command": "asset.browser.menu",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetBrowser_Library_PressPivot",
+          "press_depth": 0.0015,
+          "label": "MENU",
+          "sources": [
+            "World_Portrait_Master_P06.glb"
+          ]
+        },
+        "P13_AssetBrowser_Next": {
+          "command": "asset.browser.next",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetBrowser_Next_PressPivot",
+          "press_depth": 0.0015,
+          "label": "NEXT",
+          "sources": [
+            "World_Portrait_Master_P06.glb"
+          ]
+        },
+        "P13_LibraryMenu_CATEGORIES": {
+          "command": "asset.browser.categories",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_LibraryMenu_CATEGORIES_PressPivot",
+          "press_depth": 0.0015,
+          "label": "CATEGORIES",
+          "sources": [
+            "World_Portrait_LibraryMenu_P13.glb"
+          ]
+        },
+        "P13_LibraryMenu_FILTERS": {
+          "command": "asset.browser.filter",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_LibraryMenu_FILTERS_PressPivot",
+          "press_depth": 0.0015,
+          "label": "FILTERS",
+          "sources": [
+            "World_Portrait_LibraryMenu_P13.glb"
+          ]
+        },
+        "P13_LibraryMenu_IMPORT": {
+          "command": "asset.browser.import",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_LibraryMenu_IMPORT_PressPivot",
+          "press_depth": 0.0015,
+          "label": "IMPORT",
+          "sources": [
+            "World_Portrait_LibraryMenu_P13.glb"
+          ]
+        },
+        "P13_LibraryMenu_PREVIEW": {
+          "command": "asset.browser.preview",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_LibraryMenu_PREVIEW_PressPivot",
+          "press_depth": 0.0015,
+          "label": "PREVIEW",
+          "sources": [
+            "World_Portrait_LibraryMenu_P13.glb"
+          ]
+        },
+        "P13_LibraryMenu_PLACE": {
+          "command": "asset.browser.placement",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_LibraryMenu_PLACE_PressPivot",
+          "press_depth": 0.0015,
+          "label": "PLACE",
+          "sources": [
+            "World_Portrait_LibraryMenu_P13.glb"
+          ]
+        },
+        "P13_LibraryMenu_CLOSE": {
+          "command": "asset.browser.close",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_LibraryMenu_CLOSE_PressPivot",
+          "press_depth": 0.0015,
+          "label": "CLOSE",
+          "sources": [
+            "World_Portrait_LibraryMenu_P13.glb"
+          ]
+        },
+        "P13_AssetCategories_BUILDINGS": {
+          "command": "asset.category.buildings",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetCategories_BUILDINGS_PressPivot",
+          "press_depth": 0.0015,
+          "label": "BUILDINGS",
+          "sources": [
+            "World_Portrait_AssetCategories_P13.glb"
+          ]
+        },
+        "P13_AssetCategories_VEGETATION": {
+          "command": "asset.category.vegetation",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetCategories_VEGETATION_PressPivot",
+          "press_depth": 0.0015,
+          "label": "VEGETATION",
+          "sources": [
+            "World_Portrait_AssetCategories_P13.glb"
+          ]
+        },
+        "P13_AssetCategories_ROADS": {
+          "command": "asset.category.roads",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetCategories_ROADS_PressPivot",
+          "press_depth": 0.0015,
+          "label": "ROADS",
+          "sources": [
+            "World_Portrait_AssetCategories_P13.glb"
+          ]
+        },
+        "P13_AssetCategories_PROPS": {
+          "command": "asset.category.props",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetCategories_PROPS_PressPivot",
+          "press_depth": 0.0015,
+          "label": "PROPS",
+          "sources": [
+            "World_Portrait_AssetCategories_P13.glb"
+          ]
+        },
+        "P13_AssetCategories_LIGHTS": {
+          "command": "asset.category.lights",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetCategories_LIGHTS_PressPivot",
+          "press_depth": 0.0015,
+          "label": "LIGHTS",
+          "sources": [
+            "World_Portrait_AssetCategories_P13.glb"
+          ]
+        },
+        "P13_AssetCategories_ALL": {
+          "command": "asset.category.all",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetCategories_ALL_PressPivot",
+          "press_depth": 0.0015,
+          "label": "ALL",
+          "sources": [
+            "World_Portrait_AssetCategories_P13.glb"
+          ]
+        },
+        "P13_AssetFilters_SEARCH": {
+          "command": "asset.filter.search",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetFilters_SEARCH_PressPivot",
+          "press_depth": 0.0015,
+          "label": "SEARCH",
+          "sources": [
+            "World_Portrait_AssetFilters_P13.glb"
+          ]
+        },
+        "P13_AssetFilters_FAVORITES": {
+          "command": "asset.filter.favorites",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetFilters_FAVORITES_PressPivot",
+          "press_depth": 0.0015,
+          "label": "FAVORITES",
+          "sources": [
+            "World_Portrait_AssetFilters_P13.glb"
+          ]
+        },
+        "P13_AssetFilters_SORT": {
+          "command": "asset.filter.sort",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetFilters_SORT_PressPivot",
+          "press_depth": 0.0015,
+          "label": "SORT",
+          "sources": [
+            "World_Portrait_AssetFilters_P13.glb"
+          ]
+        },
+        "P13_AssetFilters_RECENT": {
+          "command": "asset.filter.recent",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetFilters_RECENT_PressPivot",
+          "press_depth": 0.0015,
+          "label": "RECENT",
+          "sources": [
+            "World_Portrait_AssetFilters_P13.glb"
+          ]
+        },
+        "P13_AssetFilters_CLEAR": {
+          "command": "asset.filter.clear",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetFilters_CLEAR_PressPivot",
+          "press_depth": 0.0015,
+          "label": "CLEAR",
+          "sources": [
+            "World_Portrait_AssetFilters_P13.glb"
+          ]
+        },
+        "P13_AssetFilters_BACK": {
+          "command": "asset.filter.back",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetFilters_BACK_PressPivot",
+          "press_depth": 0.0015,
+          "label": "BACK",
+          "sources": [
+            "World_Portrait_AssetFilters_P13.glb"
+          ]
+        },
+        "P13_AssetPlacement_PLACE": {
+          "command": "asset.place.commit",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetPlacement_PLACE_PressPivot",
+          "press_depth": 0.0015,
+          "label": "PLACE",
+          "sources": [
+            "World_Portrait_AssetPlacement_P13.glb"
+          ]
+        },
+        "P13_AssetPlacement_ROTATE": {
+          "command": "asset.place.rotate",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetPlacement_ROTATE_PressPivot",
+          "press_depth": 0.0015,
+          "label": "ROTATE",
+          "sources": [
+            "World_Portrait_AssetPlacement_P13.glb"
+          ]
+        },
+        "P13_AssetPlacement_SCALE": {
+          "command": "asset.place.scale",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetPlacement_SCALE_PressPivot",
+          "press_depth": 0.0015,
+          "label": "SCALE",
+          "sources": [
+            "World_Portrait_AssetPlacement_P13.glb"
+          ]
+        },
+        "P13_AssetPlacement_SNAP": {
+          "command": "asset.place.snap",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetPlacement_SNAP_PressPivot",
+          "press_depth": 0.0015,
+          "label": "SNAP",
+          "sources": [
+            "World_Portrait_AssetPlacement_P13.glb"
+          ]
+        },
+        "P13_AssetPlacement_ALIGN": {
+          "command": "asset.place.align",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetPlacement_ALIGN_PressPivot",
+          "press_depth": 0.0015,
+          "label": "ALIGN",
+          "sources": [
+            "World_Portrait_AssetPlacement_P13.glb"
+          ]
+        },
+        "P13_AssetPlacement_CANCEL": {
+          "command": "asset.place.cancel",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetPlacement_CANCEL_PressPivot",
+          "press_depth": 0.0015,
+          "label": "CANCEL",
+          "sources": [
+            "World_Portrait_AssetPlacement_P13.glb"
+          ]
+        },
+        "P13_VegetationControls_PAINT": {
+          "command": "asset.vegetation.paint",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_VegetationControls_PAINT_PressPivot",
+          "press_depth": 0.0015,
+          "label": "PAINT",
+          "sources": [
+            "World_Portrait_VegetationControls_P13.glb"
+          ]
+        },
+        "P13_VegetationControls_ERASE": {
+          "command": "asset.vegetation.erase",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_VegetationControls_ERASE_PressPivot",
+          "press_depth": 0.0015,
+          "label": "ERASE",
+          "sources": [
+            "World_Portrait_VegetationControls_P13.glb"
+          ]
+        },
+        "P13_VegetationControls_RADIUS": {
+          "command": "asset.vegetation.radius",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_VegetationControls_RADIUS_PressPivot",
+          "press_depth": 0.0015,
+          "label": "RADIUS",
+          "sources": [
+            "World_Portrait_VegetationControls_P13.glb"
+          ]
+        },
+        "P13_VegetationControls_DENSITY": {
+          "command": "asset.vegetation.density",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_VegetationControls_DENSITY_PressPivot",
+          "press_depth": 0.0015,
+          "label": "DENSITY",
+          "sources": [
+            "World_Portrait_VegetationControls_P13.glb"
+          ]
+        },
+        "P13_VegetationControls_SCATTER": {
+          "command": "asset.vegetation.scatter",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_VegetationControls_SCATTER_PressPivot",
+          "press_depth": 0.0015,
+          "label": "SCATTER",
+          "sources": [
+            "World_Portrait_VegetationControls_P13.glb"
+          ]
+        },
+        "P13_VegetationControls_SEED": {
+          "command": "asset.vegetation.seed",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_VegetationControls_SEED_PressPivot",
+          "press_depth": 0.0015,
+          "label": "SEED",
+          "sources": [
+            "World_Portrait_VegetationControls_P13.glb"
+          ]
+        },
+        "P13_BuildingControls_FOOTPRINT": {
+          "command": "asset.building.footprint",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_BuildingControls_FOOTPRINT_PressPivot",
+          "press_depth": 0.0015,
+          "label": "FOOTPRINT",
+          "sources": [
+            "World_Portrait_BuildingControls_P13.glb"
+          ]
+        },
+        "P13_BuildingControls_HEIGHT": {
+          "command": "asset.building.height",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_BuildingControls_HEIGHT_PressPivot",
+          "press_depth": 0.0015,
+          "label": "HEIGHT",
+          "sources": [
+            "World_Portrait_BuildingControls_P13.glb"
+          ]
+        },
+        "P13_BuildingControls_ROTATE": {
+          "command": "asset.building.rotate",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_BuildingControls_ROTATE_PressPivot",
+          "press_depth": 0.0015,
+          "label": "ROTATE",
+          "sources": [
+            "World_Portrait_BuildingControls_P13.glb"
+          ]
+        },
+        "P13_BuildingControls_GROUND": {
+          "command": "asset.building.ground",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_BuildingControls_GROUND_PressPivot",
+          "press_depth": 0.0015,
+          "label": "GROUND",
+          "sources": [
+            "World_Portrait_BuildingControls_P13.glb"
+          ]
+        },
+        "P13_BuildingControls_DUPLICATE": {
+          "command": "asset.building.duplicate",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_BuildingControls_DUPLICATE_PressPivot",
+          "press_depth": 0.0015,
+          "label": "DUPLICATE",
+          "sources": [
+            "World_Portrait_BuildingControls_P13.glb"
+          ]
+        },
+        "P13_BuildingControls_CANCEL": {
+          "command": "asset.building.cancel",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_BuildingControls_CANCEL_PressPivot",
+          "press_depth": 0.0015,
+          "label": "CANCEL",
+          "sources": [
+            "World_Portrait_BuildingControls_P13.glb"
+          ]
+        },
+        "P13_AssetImport_IMPORT": {
+          "command": "asset.import.open",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetImport_IMPORT_PressPivot",
+          "press_depth": 0.0015,
+          "label": "IMPORT",
+          "sources": [
+            "World_Portrait_AssetImport_P13.glb"
+          ]
+        },
+        "P13_AssetImport_GLB_/_GLTF": {
+          "command": "asset.import.format",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetImport_GLB_/_GLTF_PressPivot",
+          "press_depth": 0.0015,
+          "label": "GLB / GLTF",
+          "sources": [
+            "World_Portrait_AssetImport_P13.glb"
+          ]
+        },
+        "P13_AssetImport_RESCAN": {
+          "command": "asset.import.rescan",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetImport_RESCAN_PressPivot",
+          "press_depth": 0.0015,
+          "label": "RESCAN",
+          "sources": [
+            "World_Portrait_AssetImport_P13.glb"
+          ]
+        },
+        "P13_AssetImport_VALIDATE": {
+          "command": "asset.import.validate",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetImport_VALIDATE_PressPivot",
+          "press_depth": 0.0015,
+          "label": "VALIDATE",
+          "sources": [
+            "World_Portrait_AssetImport_P13.glb"
+          ]
+        },
+        "P13_AssetImport_REMOVE": {
+          "command": "asset.import.remove",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetImport_REMOVE_PressPivot",
+          "press_depth": 0.0015,
+          "label": "REMOVE",
+          "sources": [
+            "World_Portrait_AssetImport_P13.glb"
+          ]
+        },
+        "P13_AssetImport_BACK": {
+          "command": "asset.import.back",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetImport_BACK_PressPivot",
+          "press_depth": 0.0015,
+          "label": "BACK",
+          "sources": [
+            "World_Portrait_AssetImport_P13.glb"
+          ]
+        },
+        "P13_AssetPreview_TURN": {
+          "command": "asset.preview.turn",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetPreview_TURN_PressPivot",
+          "press_depth": 0.0015,
+          "label": "TURN",
+          "sources": [
+            "World_Portrait_AssetPreview_P13.glb"
+          ]
+        },
+        "P13_AssetPreview_PAUSE": {
+          "command": "asset.preview.pause",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetPreview_PAUSE_PressPivot",
+          "press_depth": 0.0015,
+          "label": "PAUSE",
+          "sources": [
+            "World_Portrait_AssetPreview_P13.glb"
+          ]
+        },
+        "P13_AssetPreview_ZOOM_IN": {
+          "command": "asset.preview.zoom.in",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetPreview_ZOOM_IN_PressPivot",
+          "press_depth": 0.0015,
+          "label": "ZOOM IN",
+          "sources": [
+            "World_Portrait_AssetPreview_P13.glb"
+          ]
+        },
+        "P13_AssetPreview_ZOOM_OUT": {
+          "command": "asset.preview.zoom.out",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetPreview_ZOOM_OUT_PressPivot",
+          "press_depth": 0.0015,
+          "label": "ZOOM OUT",
+          "sources": [
+            "World_Portrait_AssetPreview_P13.glb"
+          ]
+        },
+        "P13_AssetPreview_FAVORITE": {
+          "command": "asset.preview.favorite",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetPreview_FAVORITE_PressPivot",
+          "press_depth": 0.0015,
+          "label": "FAVORITE",
+          "sources": [
+            "World_Portrait_AssetPreview_P13.glb"
+          ]
+        },
+        "P13_AssetPreview_PLACE": {
+          "command": "asset.preview.place",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetPreview_PLACE_PressPivot",
+          "press_depth": 0.0015,
+          "label": "PLACE",
+          "sources": [
+            "World_Portrait_AssetPreview_P13.glb"
+          ]
+        }
+      },
+      "Landscape": {
+        "P13_AssetBrowser_Card1": {
+          "command": "asset.browser.select",
+          "confidence": "proposed_host_binding",
+          "slot": 0,
+          "label": "SLOT 1",
+          "press_pivot": null,
+          "press_depth": 0,
+          "sources": [
+            "World_Landscape_Master_P06.glb"
+          ]
+        },
+        "P13_AssetBrowser_Card2": {
+          "command": "asset.browser.select",
+          "confidence": "proposed_host_binding",
+          "slot": 1,
+          "label": "SLOT 2",
+          "press_pivot": null,
+          "press_depth": 0,
+          "sources": [
+            "World_Landscape_Master_P06.glb"
+          ]
+        },
+        "P13_AssetBrowser_Card3": {
+          "command": "asset.browser.select",
+          "confidence": "proposed_host_binding",
+          "slot": 2,
+          "label": "SLOT 3",
+          "press_pivot": null,
+          "press_depth": 0,
+          "sources": [
+            "World_Landscape_Master_P06.glb"
+          ]
+        },
+        "P13_AssetBrowser_Previous": {
+          "command": "asset.browser.previous",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetBrowser_Previous_PressPivot",
+          "press_depth": 0.0015,
+          "label": "PREV",
+          "sources": [
+            "World_Landscape_Master_P06.glb"
+          ]
+        },
+        "P13_AssetBrowser_Library": {
+          "command": "asset.browser.menu",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetBrowser_Library_PressPivot",
+          "press_depth": 0.0015,
+          "label": "MENU",
+          "sources": [
+            "World_Landscape_Master_P06.glb"
+          ]
+        },
+        "P13_AssetBrowser_Next": {
+          "command": "asset.browser.next",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetBrowser_Next_PressPivot",
+          "press_depth": 0.0015,
+          "label": "NEXT",
+          "sources": [
+            "World_Landscape_Master_P06.glb"
+          ]
+        },
+        "P13_LibraryMenu_CATEGORIES": {
+          "command": "asset.browser.categories",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_LibraryMenu_CATEGORIES_PressPivot",
+          "press_depth": 0.0015,
+          "label": "CATEGORIES",
+          "sources": [
+            "World_Landscape_LibraryMenu_P13.glb"
+          ]
+        },
+        "P13_LibraryMenu_FILTERS": {
+          "command": "asset.browser.filter",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_LibraryMenu_FILTERS_PressPivot",
+          "press_depth": 0.0015,
+          "label": "FILTERS",
+          "sources": [
+            "World_Landscape_LibraryMenu_P13.glb"
+          ]
+        },
+        "P13_LibraryMenu_IMPORT": {
+          "command": "asset.browser.import",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_LibraryMenu_IMPORT_PressPivot",
+          "press_depth": 0.0015,
+          "label": "IMPORT",
+          "sources": [
+            "World_Landscape_LibraryMenu_P13.glb"
+          ]
+        },
+        "P13_LibraryMenu_PREVIEW": {
+          "command": "asset.browser.preview",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_LibraryMenu_PREVIEW_PressPivot",
+          "press_depth": 0.0015,
+          "label": "PREVIEW",
+          "sources": [
+            "World_Landscape_LibraryMenu_P13.glb"
+          ]
+        },
+        "P13_LibraryMenu_PLACE": {
+          "command": "asset.browser.placement",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_LibraryMenu_PLACE_PressPivot",
+          "press_depth": 0.0015,
+          "label": "PLACE",
+          "sources": [
+            "World_Landscape_LibraryMenu_P13.glb"
+          ]
+        },
+        "P13_LibraryMenu_CLOSE": {
+          "command": "asset.browser.close",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_LibraryMenu_CLOSE_PressPivot",
+          "press_depth": 0.0015,
+          "label": "CLOSE",
+          "sources": [
+            "World_Landscape_LibraryMenu_P13.glb"
+          ]
+        },
+        "P13_AssetCategories_BUILDINGS": {
+          "command": "asset.category.buildings",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetCategories_BUILDINGS_PressPivot",
+          "press_depth": 0.0015,
+          "label": "BUILDINGS",
+          "sources": [
+            "World_Landscape_AssetCategories_P13.glb"
+          ]
+        },
+        "P13_AssetCategories_VEGETATION": {
+          "command": "asset.category.vegetation",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetCategories_VEGETATION_PressPivot",
+          "press_depth": 0.0015,
+          "label": "VEGETATION",
+          "sources": [
+            "World_Landscape_AssetCategories_P13.glb"
+          ]
+        },
+        "P13_AssetCategories_ROADS": {
+          "command": "asset.category.roads",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetCategories_ROADS_PressPivot",
+          "press_depth": 0.0015,
+          "label": "ROADS",
+          "sources": [
+            "World_Landscape_AssetCategories_P13.glb"
+          ]
+        },
+        "P13_AssetCategories_PROPS": {
+          "command": "asset.category.props",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetCategories_PROPS_PressPivot",
+          "press_depth": 0.0015,
+          "label": "PROPS",
+          "sources": [
+            "World_Landscape_AssetCategories_P13.glb"
+          ]
+        },
+        "P13_AssetCategories_LIGHTS": {
+          "command": "asset.category.lights",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetCategories_LIGHTS_PressPivot",
+          "press_depth": 0.0015,
+          "label": "LIGHTS",
+          "sources": [
+            "World_Landscape_AssetCategories_P13.glb"
+          ]
+        },
+        "P13_AssetCategories_ALL": {
+          "command": "asset.category.all",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetCategories_ALL_PressPivot",
+          "press_depth": 0.0015,
+          "label": "ALL",
+          "sources": [
+            "World_Landscape_AssetCategories_P13.glb"
+          ]
+        },
+        "P13_AssetFilters_SEARCH": {
+          "command": "asset.filter.search",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetFilters_SEARCH_PressPivot",
+          "press_depth": 0.0015,
+          "label": "SEARCH",
+          "sources": [
+            "World_Landscape_AssetFilters_P13.glb"
+          ]
+        },
+        "P13_AssetFilters_FAVORITES": {
+          "command": "asset.filter.favorites",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetFilters_FAVORITES_PressPivot",
+          "press_depth": 0.0015,
+          "label": "FAVORITES",
+          "sources": [
+            "World_Landscape_AssetFilters_P13.glb"
+          ]
+        },
+        "P13_AssetFilters_SORT": {
+          "command": "asset.filter.sort",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetFilters_SORT_PressPivot",
+          "press_depth": 0.0015,
+          "label": "SORT",
+          "sources": [
+            "World_Landscape_AssetFilters_P13.glb"
+          ]
+        },
+        "P13_AssetFilters_RECENT": {
+          "command": "asset.filter.recent",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetFilters_RECENT_PressPivot",
+          "press_depth": 0.0015,
+          "label": "RECENT",
+          "sources": [
+            "World_Landscape_AssetFilters_P13.glb"
+          ]
+        },
+        "P13_AssetFilters_CLEAR": {
+          "command": "asset.filter.clear",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetFilters_CLEAR_PressPivot",
+          "press_depth": 0.0015,
+          "label": "CLEAR",
+          "sources": [
+            "World_Landscape_AssetFilters_P13.glb"
+          ]
+        },
+        "P13_AssetFilters_BACK": {
+          "command": "asset.filter.back",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetFilters_BACK_PressPivot",
+          "press_depth": 0.0015,
+          "label": "BACK",
+          "sources": [
+            "World_Landscape_AssetFilters_P13.glb"
+          ]
+        },
+        "P13_AssetPlacement_PLACE": {
+          "command": "asset.place.commit",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetPlacement_PLACE_PressPivot",
+          "press_depth": 0.0015,
+          "label": "PLACE",
+          "sources": [
+            "World_Landscape_AssetPlacement_P13.glb"
+          ]
+        },
+        "P13_AssetPlacement_ROTATE": {
+          "command": "asset.place.rotate",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetPlacement_ROTATE_PressPivot",
+          "press_depth": 0.0015,
+          "label": "ROTATE",
+          "sources": [
+            "World_Landscape_AssetPlacement_P13.glb"
+          ]
+        },
+        "P13_AssetPlacement_SCALE": {
+          "command": "asset.place.scale",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetPlacement_SCALE_PressPivot",
+          "press_depth": 0.0015,
+          "label": "SCALE",
+          "sources": [
+            "World_Landscape_AssetPlacement_P13.glb"
+          ]
+        },
+        "P13_AssetPlacement_SNAP": {
+          "command": "asset.place.snap",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetPlacement_SNAP_PressPivot",
+          "press_depth": 0.0015,
+          "label": "SNAP",
+          "sources": [
+            "World_Landscape_AssetPlacement_P13.glb"
+          ]
+        },
+        "P13_AssetPlacement_ALIGN": {
+          "command": "asset.place.align",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetPlacement_ALIGN_PressPivot",
+          "press_depth": 0.0015,
+          "label": "ALIGN",
+          "sources": [
+            "World_Landscape_AssetPlacement_P13.glb"
+          ]
+        },
+        "P13_AssetPlacement_CANCEL": {
+          "command": "asset.place.cancel",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetPlacement_CANCEL_PressPivot",
+          "press_depth": 0.0015,
+          "label": "CANCEL",
+          "sources": [
+            "World_Landscape_AssetPlacement_P13.glb"
+          ]
+        },
+        "P13_VegetationControls_PAINT": {
+          "command": "asset.vegetation.paint",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_VegetationControls_PAINT_PressPivot",
+          "press_depth": 0.0015,
+          "label": "PAINT",
+          "sources": [
+            "World_Landscape_VegetationControls_P13.glb"
+          ]
+        },
+        "P13_VegetationControls_ERASE": {
+          "command": "asset.vegetation.erase",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_VegetationControls_ERASE_PressPivot",
+          "press_depth": 0.0015,
+          "label": "ERASE",
+          "sources": [
+            "World_Landscape_VegetationControls_P13.glb"
+          ]
+        },
+        "P13_VegetationControls_RADIUS": {
+          "command": "asset.vegetation.radius",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_VegetationControls_RADIUS_PressPivot",
+          "press_depth": 0.0015,
+          "label": "RADIUS",
+          "sources": [
+            "World_Landscape_VegetationControls_P13.glb"
+          ]
+        },
+        "P13_VegetationControls_DENSITY": {
+          "command": "asset.vegetation.density",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_VegetationControls_DENSITY_PressPivot",
+          "press_depth": 0.0015,
+          "label": "DENSITY",
+          "sources": [
+            "World_Landscape_VegetationControls_P13.glb"
+          ]
+        },
+        "P13_VegetationControls_SCATTER": {
+          "command": "asset.vegetation.scatter",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_VegetationControls_SCATTER_PressPivot",
+          "press_depth": 0.0015,
+          "label": "SCATTER",
+          "sources": [
+            "World_Landscape_VegetationControls_P13.glb"
+          ]
+        },
+        "P13_VegetationControls_SEED": {
+          "command": "asset.vegetation.seed",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_VegetationControls_SEED_PressPivot",
+          "press_depth": 0.0015,
+          "label": "SEED",
+          "sources": [
+            "World_Landscape_VegetationControls_P13.glb"
+          ]
+        },
+        "P13_BuildingControls_FOOTPRINT": {
+          "command": "asset.building.footprint",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_BuildingControls_FOOTPRINT_PressPivot",
+          "press_depth": 0.0015,
+          "label": "FOOTPRINT",
+          "sources": [
+            "World_Landscape_BuildingControls_P13.glb"
+          ]
+        },
+        "P13_BuildingControls_HEIGHT": {
+          "command": "asset.building.height",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_BuildingControls_HEIGHT_PressPivot",
+          "press_depth": 0.0015,
+          "label": "HEIGHT",
+          "sources": [
+            "World_Landscape_BuildingControls_P13.glb"
+          ]
+        },
+        "P13_BuildingControls_ROTATE": {
+          "command": "asset.building.rotate",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_BuildingControls_ROTATE_PressPivot",
+          "press_depth": 0.0015,
+          "label": "ROTATE",
+          "sources": [
+            "World_Landscape_BuildingControls_P13.glb"
+          ]
+        },
+        "P13_BuildingControls_GROUND": {
+          "command": "asset.building.ground",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_BuildingControls_GROUND_PressPivot",
+          "press_depth": 0.0015,
+          "label": "GROUND",
+          "sources": [
+            "World_Landscape_BuildingControls_P13.glb"
+          ]
+        },
+        "P13_BuildingControls_DUPLICATE": {
+          "command": "asset.building.duplicate",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_BuildingControls_DUPLICATE_PressPivot",
+          "press_depth": 0.0015,
+          "label": "DUPLICATE",
+          "sources": [
+            "World_Landscape_BuildingControls_P13.glb"
+          ]
+        },
+        "P13_BuildingControls_CANCEL": {
+          "command": "asset.building.cancel",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_BuildingControls_CANCEL_PressPivot",
+          "press_depth": 0.0015,
+          "label": "CANCEL",
+          "sources": [
+            "World_Landscape_BuildingControls_P13.glb"
+          ]
+        },
+        "P13_AssetImport_IMPORT": {
+          "command": "asset.import.open",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetImport_IMPORT_PressPivot",
+          "press_depth": 0.0015,
+          "label": "IMPORT",
+          "sources": [
+            "World_Landscape_AssetImport_P13.glb"
+          ]
+        },
+        "P13_AssetImport_GLB_/_GLTF": {
+          "command": "asset.import.format",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetImport_GLB_/_GLTF_PressPivot",
+          "press_depth": 0.0015,
+          "label": "GLB / GLTF",
+          "sources": [
+            "World_Landscape_AssetImport_P13.glb"
+          ]
+        },
+        "P13_AssetImport_RESCAN": {
+          "command": "asset.import.rescan",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetImport_RESCAN_PressPivot",
+          "press_depth": 0.0015,
+          "label": "RESCAN",
+          "sources": [
+            "World_Landscape_AssetImport_P13.glb"
+          ]
+        },
+        "P13_AssetImport_VALIDATE": {
+          "command": "asset.import.validate",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetImport_VALIDATE_PressPivot",
+          "press_depth": 0.0015,
+          "label": "VALIDATE",
+          "sources": [
+            "World_Landscape_AssetImport_P13.glb"
+          ]
+        },
+        "P13_AssetImport_REMOVE": {
+          "command": "asset.import.remove",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetImport_REMOVE_PressPivot",
+          "press_depth": 0.0015,
+          "label": "REMOVE",
+          "sources": [
+            "World_Landscape_AssetImport_P13.glb"
+          ]
+        },
+        "P13_AssetImport_BACK": {
+          "command": "asset.import.back",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetImport_BACK_PressPivot",
+          "press_depth": 0.0015,
+          "label": "BACK",
+          "sources": [
+            "World_Landscape_AssetImport_P13.glb"
+          ]
+        },
+        "P13_AssetPreview_TURN": {
+          "command": "asset.preview.turn",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetPreview_TURN_PressPivot",
+          "press_depth": 0.0015,
+          "label": "TURN",
+          "sources": [
+            "World_Landscape_AssetPreview_P13.glb"
+          ]
+        },
+        "P13_AssetPreview_PAUSE": {
+          "command": "asset.preview.pause",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetPreview_PAUSE_PressPivot",
+          "press_depth": 0.0015,
+          "label": "PAUSE",
+          "sources": [
+            "World_Landscape_AssetPreview_P13.glb"
+          ]
+        },
+        "P13_AssetPreview_ZOOM_IN": {
+          "command": "asset.preview.zoom.in",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetPreview_ZOOM_IN_PressPivot",
+          "press_depth": 0.0015,
+          "label": "ZOOM IN",
+          "sources": [
+            "World_Landscape_AssetPreview_P13.glb"
+          ]
+        },
+        "P13_AssetPreview_ZOOM_OUT": {
+          "command": "asset.preview.zoom.out",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetPreview_ZOOM_OUT_PressPivot",
+          "press_depth": 0.0015,
+          "label": "ZOOM OUT",
+          "sources": [
+            "World_Landscape_AssetPreview_P13.glb"
+          ]
+        },
+        "P13_AssetPreview_FAVORITE": {
+          "command": "asset.preview.favorite",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetPreview_FAVORITE_PressPivot",
+          "press_depth": 0.0015,
+          "label": "FAVORITE",
+          "sources": [
+            "World_Landscape_AssetPreview_P13.glb"
+          ]
+        },
+        "P13_AssetPreview_PLACE": {
+          "command": "asset.preview.place",
+          "confidence": "proposed_host_binding",
+          "press_pivot": "P13_AssetPreview_PLACE_PressPivot",
+          "press_depth": 0.0015,
+          "label": "PLACE",
+          "sources": [
+            "World_Landscape_AssetPreview_P13.glb"
+          ]
+        }
+      }
+    },
+    "optionalPanels": [
+      "AssetBrowser",
+      "LibraryMenu",
+      "AssetCategories",
+      "AssetFilters",
+      "AssetImport",
+      "AssetPlacement",
+      "AssetPreview",
+      "BuildingControls",
+      "VegetationControls"
+    ],
+    "navigation": {
+      "asset.browser.menu": "LibraryMenu",
+      "asset.browser.categories": "AssetCategories",
+      "asset.browser.filter": "AssetFilters",
+      "asset.browser.import": "AssetImport",
+      "asset.browser.placement": "AssetPlacement",
+      "asset.browser.preview": "AssetPreview",
+      "asset.filter.back": "AssetBrowser",
+      "asset.import.back": "AssetBrowser",
+      "asset.browser.close": "Base"
+    },
+    "note": "Only supported actions are pickable; import is an opaque static GLB subset."
+  },
+  "completionB": {
+    "schemaVersion": 2,
+    "environmentClock": "existing fixed host scheduler",
+    "archive": "MINIWorld",
+    "renderer": "cached per-entity indexed batch",
+    "pages": [
+      {
+        "title": "Durable world archive",
+        "controls": [
+          {
+            "id": "world.archive.save",
+            "label": "Save world",
+            "kind": "action",
+            "caption": "READY"
+          },
+          {
+            "id": "world.archive.load",
+            "label": "Load world",
+            "kind": "action",
+            "caption": "READY"
+          }
+        ]
+      },
+      {
+        "title": "Unified edit history",
+        "controls": [
+          {
+            "id": "world.history.undo",
+            "label": "Undo last edit",
+            "kind": "action",
+            "caption": "READY"
+          },
+          {
+            "id": "world.history.redo",
+            "label": "Redo last edit",
+            "kind": "action",
+            "caption": "READY"
+          }
+        ]
+      }
+    ]
+  }
+}

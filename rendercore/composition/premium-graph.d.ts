@@ -1,0 +1,5 @@
+import type { Extent } from '../production/contracts.js';
+export declare function premiumGraph(world: Extent, ui: Extent, mode: 'overlay' | 'shared-depth'): import("../graph/contracts.js").CompiledGraph;
+/** Both inputs are linear; interface is premultiplied. Output is encoded exactly once. */
+export declare const COMPOSITE_VERTEX = "#version 300 es\nprecision highp float;\nout vec2 vUV;\nvoid main(){vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));vUV=p;gl_Position=vec4(p*2.-1.,0.,1.);}";
+export declare const COMPOSITE_FRAGMENT = "#version 300 es\nprecision highp float;\nin vec2 vUV;out vec4 outColor;\nuniform sampler2D uWorld,uInterface;\nvec3 srgb(vec3 x){return mix(12.92*x,1.055*pow(max(x,vec3(0.)),vec3(1./2.4))-.055,step(vec3(.0031308),x));}\nvec3 tone(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}\nvoid main(){vec4 ui=texture(uInterface,vUV);vec3 c=max(ui.rgb+texture(uWorld,vUV).rgb*(1.-clamp(ui.a,0.,1.)),vec3(0.));outColor=vec4(srgb(tone(c)),1.);}";
