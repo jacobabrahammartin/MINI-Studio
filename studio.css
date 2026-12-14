@@ -13,3 +13,6 @@ body.vehicle-loading:not(.assembly-loading) #stage::after{content:'Loading vehic
 
 /* Contextual feedback only; no permanent HTML navigation over the cockpit. */
 #drive-feedback{position:fixed;z-index:24;left:50%;top:20%;transform:translateX(-50%);max-width:min(88vw,420px);padding:8px 12px;border-radius:8px;border:1px solid #9b8159;background:#10151be8;color:#fff4da;font-size:13px;text-align:center;pointer-events:none}#drive-feedback[hidden]{display:none}
+
+/* Accessible edge grip; original 3D navigation remains the interactive assembly. */
+.physical-peek-grip{position:absolute;left:50%;transform:translateX(-50%);width:54px;min-width:44px;height:26px;min-height:26px;padding:0;border:0;border-radius:0 0 8px 8px;background:transparent;z-index:6;touch-action:none}.physical-peek-grip::after{content:'';display:block;width:30px;height:6px;margin:auto;border-radius:5px;background:#24333f;border:1px solid #86b9d7;box-shadow:0 0 4px #3884b9}.physical-peek-grip[hidden]{display:none}

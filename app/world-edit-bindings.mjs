@@ -1,5 +1,5 @@
 //#region Original P11/P12 world editing command adapters
-const tools=Object.freeze({select:'Select',move:'Translate',rotate:'Rotate',scale:'Scale'});
+const tools=Object.freeze({select:'Select',move:'Translate',translate:'Translate',rotate:'Rotate',scale:'Scale'});
 const operations=Object.freeze({'spatial.object.duplicate':'duplicate','spatial.object.delete':'remove','spatial.history.undo':'undo','spatial.history.redo':'redo','spatial.align.ground':'ground','spatial.transform.reset':'reset'});
 const modes=Object.freeze(['Off','Raise','Lower','Smooth','Flatten','Grade']);
 const fields=Object.freeze({'terrain.sculpt.mode':['mode',modes],'terrain.sculpt.radius':['radius',['4','6','8','10','12','16']],'terrain.sculpt.strength':['strength',['0.25','0.5','1','1.5','2']],'terrain.sculpt.grade':['grade',['-10','-5','0','5','10']]});

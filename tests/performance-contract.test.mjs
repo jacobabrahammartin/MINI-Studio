@@ -24,5 +24,5 @@ test('coalesced bytes and bounded raw cache',async()=>{
 });
 test('no cockpit footer or side-triggered fitting; progressive launch',()=>{
  const p=source('app/physical-workspaces.mjs'),r=source('app/studio-runtime.mjs'),l=source('app/physical-layout.mjs');
- assert.ok(p.includes('this.#navRoot ? .11 : 0,this.#driveRestBounds'));assert.ok(!p.includes("this.#orientation==='Portrait'?.22:.25"));assert.ok(!p.slice(p.indexOf(' setPedalSide'),p.indexOf(' releaseDriveControls')).includes('this.fit('));assert.ok(r.indexOf('mount();wake();')<r.indexOf('const vehicleTask=loader.loadAsync'));assert.equal(r.match(/json\('\.\/assets\/profile\.json'\)/g).length,1);assert.ok(l.includes('restBounds?.clone()'));
+ assert.ok(p.includes('(this.isLab()&&this.#navRoot) ? .11*this.#peek.value : 0'));assert.ok(!p.includes("this.#orientation==='Portrait'?.22:.25"));assert.ok(!p.slice(p.indexOf(' setPedalSide'),p.indexOf(' releaseDriveControls')).includes('this.fit('));assert.ok(r.indexOf('mount();wake();')<r.indexOf('const vehicleTask=loader.loadAsync'));assert.equal(r.match(/json\('\.\/assets\/profile\.json'\)/g).length,1);assert.ok(l.includes('restBounds?.clone()'));
 });
